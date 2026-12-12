@@ -1,0 +1,1082 @@
+{UTF-8}
+Población urbana=
+	INTEG(Crecimiento poblacional, Población inicial)
+	~	Persona
+	~	P. Stock. Población de Lima Metropolitana y Callao en el ámbito de \
+		SEDAPAL.
+	|
+
+Población inicial=
+	1.07e+07
+	~	Persona
+	~	Mesa de Concertación et al. (2025).
+	|
+
+Crecimiento poblacional=
+	Población urbana * Tasa de crecimiento poblacional
+	~	Persona/Year
+	~	Flujo de entrada de P.
+	|
+
+Tasa de crecimiento poblacional=
+	0.011
+	~	1/Year
+	~	Supuesto de calibración. Rango de sensibilidad 0.008 a 0.015.
+	|
+
+Litros por día por caudal unitario=
+	8.64e+07
+	~	L/Day/(m3/s)
+	~	Conversión de unidades: 1 m3/s = 86 400 000 L/día.
+	|
+
+Consumo base inicial=210
+	~	L/Persona/Day
+	~	Consumo neto calibrado. La dotación bruta citada (250 L/hab/día, \
+		América TV s. f.) incluye pérdidas físicas.
+	|
+
+Tasa de crecimiento del consumo=
+	0.012
+	~	1/Year
+	~	Supuesto de calibración: reproduce el aumento de demanda de +11.4 m3/s al \
+		2040 (SEDAPAL).
+	|
+
+Meta de reducción del consumo=0
+	~	Dmnl
+	~	POLÍTICA 3 (gestión de la demanda). 0 = sin política. Ej.: 0.10 = 10 % \
+		menos de consumo base.
+	|
+
+Efecto de campañas de uso eficiente=
+	STEP(MIN(1, MAX(0, Meta de reducción del consumo)), Año de inicio de políticas)
+	~	Dmnl
+	~		|
+
+Tiempo transcurrido=
+	Time - INITIAL TIME
+	~	Year
+	~	Años desde el inicio de la simulación.
+	|
+
+Consumo base=
+	Consumo base inicial * EXP(Tasa de crecimiento del consumo * Tiempo transcurrido) * \
+		(1 - Efecto de campañas de uso eficiente)
+	~	L/Persona/Day
+	~		|
+
+Sensibilidad del consumo a la brecha=
+	0.5
+	~	Dmnl
+	~	Relación 19. Reducción relativa del consumo por cada punto relativo de \
+		brecha percibida.
+	|
+
+Efecto de restricción=
+	MAX(0.5, 1 - Sensibilidad del consumo a la brecha * Brecha relativa percibida)
+	~	Dmnl
+	~		|
+
+Consumo per cápita=
+	Consumo base * Efecto de restricción
+	~	L/Persona/Day
+	~	C.
+	|
+
+Demanda de agua potable=
+	Población urbana * Consumo per cápita / Litros por día por caudal unitario
+	~	m3/s
+	~	D. Relaciones 1 y 2.
+	|
+
+Demanda sin restricción=
+	Población urbana * Consumo base / Litros por día por caudal unitario
+	~	m3/s
+	~	Indicador de validación: su aumento al 2040 debe ser cercano a +11.4 m3/s \
+		(SEDAPAL).
+	|
+
+Disponibilidad hídrica potencial=
+	35.2
+	~	m3/s
+	~	OCDE (2021): 1 109 hm3 de disponibilidad total = 35.2 m3/s.
+	|
+
+Fracción captable=
+	0.9
+	~	Dmnl
+	~	Supuesto: parte de la disponibilidad que puede captarse técnicamente.
+	|
+
+Producción de agua=
+	MIN(Capacidad de producción, Fracción captable * Disponibilidad hídrica)
+	~	m3/s
+	~		|
+
+Proporción de pérdidas físicas=
+	0.6
+	~	Dmnl
+	~	Supuesto: fracción del agua no facturada que son fugas (el resto es \
+		pérdida comercial).
+	|
+
+Pérdidas físicas=
+	Agua no facturada * Proporción de pérdidas físicas
+	~	Dmnl
+	~		|
+
+Oferta efectiva=
+	Producción de agua * (1 - Pérdidas físicas)
+	~	m3/s
+	~	S. Relaciones 11 y 14.
+	|
+
+Déficit potencial=
+	MAX(0, Demanda sin restricción - Oferta efectiva)
+	~	m3/s
+	~	Indicador: necesidad no restringida frente a la oferta (no confundir con \
+		la brecha de la demanda ajustada).
+	|
+
+Brecha de abastecimiento=
+	Demanda de agua potable - Oferta efectiva
+	~	m3/s
+	~	G = D - S. Relaciones 3 y 4.
+	|
+
+Brecha relativa=
+	MIN(1, MAX(0, ZIDZ(Brecha de abastecimiento, Demanda de agua potable)))
+	~	Dmnl
+	~		|
+
+Brecha relativa inicial=
+	0.1466
+	~	Dmnl
+	~	Valor inicial de los suavizados: brecha relativa calculada en t0 (3.54 / \
+		24.11), para evitar un transitorio.
+	|
+
+Tiempo de percepción=
+	1
+	~	Year
+	~	Retardo con que la brecha se percibe en consumo, extracción y acceso.
+	|
+
+Tiempo de planificación=
+	2
+	~	Year
+	~	Retardo de la relación 6 (brecha a inversión).
+	|
+
+Brecha relativa percibida=
+	SMOOTHI(Brecha relativa, Tiempo de percepción, Brecha relativa inicial)
+	~	Dmnl
+	~	Suavizado de 1.er orden. Rompe el lazo algebraico de B2, R2.
+	|
+
+Brecha en planificación=
+	SMOOTHI(Brecha relativa, Tiempo de planificación, Brecha relativa inicial)
+	~	Dmnl
+	~	Brecha con demora para la decisión de inversión.
+	|
+
+Capacidad inicial=
+	25.45
+	~	m3/s
+	~	802.6 hm3/año de producción 2023 = 25.45 m3/s.
+	|
+
+Capacidad de producción=
+	INTEG(Capacidad nueva - Retiro de capacidad, Capacidad inicial)
+	~	m3/s
+	~	Stock de capacidad de producción de agua potable.
+	|
+
+Capacidad nueva=
+	Valor de proyectos concluidos / Costo de capacidad
+	~	m3/s/Year
+	~		|
+
+Costo de capacidad=
+	1200
+	~	MSoles/(m3/s)
+	~	Supuesto: fuente + planta + conducción + almacenamiento por m3/s.
+	|
+
+Tasa de depreciación de capacidad=
+	0.015
+	~	1/Year
+	~	Supuesto: obsolescencia de plantas y conducciones.
+	|
+
+Retiro de capacidad=
+	Capacidad de producción * Tasa de depreciación de capacidad
+	~	m3/s/Year
+	~		|
+
+Tiempo de ejecución base=
+	6
+	~	Year
+	~	Retardo de la relación 8: ciclo de proyectos de varios años.
+	|
+
+Reducción del tiempo de ejecución=0
+	~	Year
+	~	POLÍTICA 5 (acortar demoras). Ej.: 2 = proyectos 2 años más rápidos.
+	|
+
+Tiempo mínimo de ejecución=
+	1
+	~	Year
+	~	Supuesto de seguridad (no es un dato observado): evita demoras nulas o \
+		negativas.
+	|
+
+Tiempo de ejecución de proyectos=
+	MAX(Tiempo mínimo de ejecución, Tiempo de ejecución base - STEP(Reducción del tiempo de ejecución\
+		, Año de inicio de políticas))
+	~	Year
+	~		|
+
+Valor de proyectos concluidos=
+	DELAY3(Inversión en oferta, Tiempo de ejecución de proyectos)
+	~	MSoles/Year
+	~	Relación 8 con demora de 3.er orden.
+	|
+
+Proyectos de oferta en ejecución=
+	INTEG(Inversión en oferta - Valor de proyectos concluidos, Inversión en oferta * Tiempo de ejecución base\
+		)
+	~	MSoles
+	~	Stock de obras en ejecución. Indicador que coincide con la suma de las \
+		tres etapas internas de DELAY3 (misma entrada y salida).
+	|
+
+Hm3 por año por caudal unitario=
+	31.536
+	~	hm3/Year/(m3/s)
+	~	Conversión: 1 m3/s durante un año = 31.536 hm3.
+	|
+
+Metros cúbicos por hm3=
+	1e+06
+	~	m3/hm3
+	~	Conversión.
+	|
+
+Volumen facturado=
+	Producción de agua * (1 - Agua no facturada)
+	~	m3/s
+	~		|
+
+Tarifa media=
+	3.2
+	~	Soles/m3
+	~	Supuesto: ingreso medio por m3 facturado (solo agua potable).
+	|
+
+Ingresos de la empresa=
+	Volumen facturado * Hm3 por año por caudal unitario * Metros cúbicos por hm3 * Tarifa media\
+		 / Soles por MSol
+	~	MSoles/Year
+	~	R. Relaciones 12 y 13.
+	|
+
+Fracción de ingresos reinvertida=
+	0.3
+	~	Dmnl
+	~	Supuesto: parte de los ingresos que financia obras (tarifa baja limita la \
+		inversión).
+	|
+
+Inversión propia=
+	Ingresos de la empresa * Fracción de ingresos reinvertida
+	~	MSoles/Year
+	~		|
+
+Financiamiento externo base=
+	700
+	~	MSoles/Year
+	~	Supuesto: transferencias, Invierte.pe, Banco Mundial, JICA.
+	|
+
+Sensibilidad del financiamiento=
+	0.5
+	~	Dmnl
+	~	Cuánto responde el financiamiento externo a la presión de inversión.
+	|
+
+Brecha de referencia=
+	0.15
+	~	Dmnl
+	~	Brecha relativa inicial usada para normalizar la presión.
+	|
+
+Fracción sin acceso de referencia=0.14
+	~	Dmnl
+	~	N / P inicial (1.5 M / 10.7 M).
+	|
+
+Peso de la brecha en la presión=
+	0.5
+	~	Dmnl
+	~	Peso de G frente a N en la presión de inversión.
+	|
+
+Presión de inversión=
+	Peso de la brecha en la presión * Brecha en planificación / Brecha de referencia +\
+		 (1 - Peso de la brecha en la presión) * (Población sin acceso / Población urbana\
+		) / Fracción sin acceso de referencia
+	~	Dmnl
+	~	Relaciones 6 y 7.
+	|
+
+Financiamiento externo=
+	Financiamiento externo base * MAX(0, 1 + Sensibilidad del financiamiento * (Presión de inversión\
+		 - 1))
+	~	MSoles/Year
+	~		|
+
+Inversión total=
+	Inversión propia + Financiamiento externo
+	~	MSoles/Year
+	~	I. Relación 13.
+	|
+
+Inversión acumulada=
+	INTEG(Inversión total, 0)
+	~	MSoles
+	~	Referencia de validación: requerimiento de S/ 23 257.5 M al 2030 (agua y \
+		saneamiento).
+	|
+
+Fracción base a pérdidas=
+	0.2
+	~	Dmnl
+	~	Reparto de la inversión: reducción de pérdidas.
+	|
+
+Incremento de fracción a pérdidas=0
+	~	Dmnl
+	~	POLÍTICA 1 (reducir agua no facturada). Ej.: 0.15.
+	|
+
+Fracción de inversión a pérdidas=
+	MIN(1 - Fracción de inversión a conexiones, MAX(0, Fracción base a pérdidas + STEP\
+		(Incremento de fracción a pérdidas, Año de inicio de políticas)))
+	~	Dmnl
+	~		|
+
+Fracción de inversión a conexiones=
+	0.25
+	~	Dmnl
+	~	Reparto de la inversión: redes y conexiones domiciliarias.
+	|
+
+Fracción de inversión a oferta=
+	1 - Fracción de inversión a pérdidas - Fracción de inversión a conexiones
+	~	Dmnl
+	~	El resto va a nueva oferta.
+	|
+
+Inversión en oferta=
+	Inversión total * Fracción de inversión a oferta
+	~	MSoles/Year
+	~		|
+
+Inversión en pérdidas=
+	Inversión total * Fracción de inversión a pérdidas
+	~	MSoles/Year
+	~		|
+
+Inversión en conexiones=
+	Inversión total * Fracción de inversión a conexiones
+	~	MSoles/Year
+	~		|
+
+Agua no facturada=
+	INTEG(Deterioro de redes - Reducción de pérdidas, Agua no facturada inicial)
+	~	Dmnl
+	~	L. Stock (fracción de lo producido). 31.9 % en 2023.
+	|
+
+Agua no facturada inicial=
+	0.319
+	~	Dmnl
+	~	Cálculo propio a partir de Mesa de Concertación et al. (2025).
+	|
+
+Tasa de deterioro de redes=
+	0.004
+	~	1/Year
+	~	Supuesto: envejecimiento de redes (0.4 puntos porcentuales por año).
+	|
+
+Deterioro de redes=
+	MIN(Tasa de deterioro de redes, MAX(0, 1 - Agua no facturada) / TIME STEP)
+	~	1/Year
+	~	El límite evita fracciones mayores que 1 en pruebas extremas.
+	|
+
+Costo por punto porcentual de pérdida=
+	250
+	~	MSoles
+	~	Supuesto: costo de bajar 1 punto porcentual el agua no facturada.
+	|
+
+Pérdida mínima=
+	0.15
+	~	Dmnl
+	~	Piso técnico del agua no facturada.
+	|
+
+Reducción de pérdidas=
+	MIN(Inversión en pérdidas / Costo por punto porcentual de pérdida / 100, MAX(Agua no facturada\
+		 - Pérdida mínima, 0) / TIME STEP)
+	~	1/Year
+	~	Relación 10.
+	|
+
+Población sin acceso inicial=1.5e+06
+	~	Persona
+	~	Mesa de Concertación et al. (2025).
+	|
+
+Población sin acceso=
+	INTEG(Nuevas personas sin acceso - Personas incorporadas al servicio, Población sin acceso inicial\
+		)
+	~	Persona
+	~	N. Stock.
+	|
+
+Personas por vivienda=
+	3.7
+	~	Persona/Vivienda
+	~	Supuesto.
+	|
+
+Fracción informal base=
+	0.6
+	~	Dmnl
+	~	Supuesto: parte del crecimiento poblacional que ocupa laderas y bordes sin \
+		planificación.
+	|
+
+Reducción del crecimiento informal=0
+	~	Dmnl
+	~	POLÍTICA 4 (planificación urbana). Ej.: 0.30 = 30 % menos de expansión \
+		informal.
+	|
+
+Fracción de crecimiento informal=
+	Fracción informal base * (1 - STEP(MIN(1, MAX(0, Reducción del crecimiento informal\
+		)), Año de inicio de políticas))
+	~	Dmnl
+	~		|
+
+Expansión urbana informal=
+	Crecimiento poblacional * Fracción de crecimiento informal / Personas por vivienda
+	~	Vivienda/Year
+	~	E. Relación 20.
+	|
+
+Nuevas personas sin acceso=
+	Expansión urbana informal * Personas por vivienda + (Crecimiento poblacional - Expansión urbana informal\
+		 * Personas por vivienda) * Brecha relativa percibida
+	~	Persona/Year
+	~	Relaciones 5 y 21.
+	|
+
+Soles por MSol=
+	1e+06
+	~	Soles/MSoles
+	~	Conversión.
+	|
+
+Costo por persona conectada=
+	4500
+	~	Soles/Persona
+	~	Supuesto: red, reservorio y bombeo en zonas altas.
+	|
+
+Personas incorporadas al servicio=
+	MIN(Inversión en conexiones * Soles por MSol / Costo por persona conectada, Población sin acceso\
+		 / TIME STEP)
+	~	Persona/Year
+	~	Relación 9.
+	|
+
+Variabilidad climática=
+	Tendencia climática * Tiempo transcurrido + Intensidad de sequía * PULSE(Año de inicio de sequía\
+		, Duración de sequía)
+	~	Dmnl
+	~	X. Déficit de precipitación en puntos porcentuales respecto del régimen \
+		histórico (mayor valor = más seco). Relación 15 negativa.
+	|
+
+Tendencia climática=
+	0.2
+	~	1/Year
+	~	Supuesto: puntos porcentuales de déficit de precipitación por año.
+	|
+
+Intensidad de sequía=0
+	~	Dmnl
+	~	ESCENARIO CLIMÁTICO. Ej.: 20 = 20 puntos porcentuales adicionales de \
+		déficit de precipitación.
+	|
+
+Año de inicio de sequía=
+	2030
+	~	Year
+	~		|
+
+Duración de sequía=
+	3
+	~	Year
+	~		|
+
+Elasticidad caudal precipitación=
+	1.5
+	~	Dmnl
+	~	Supuesto: caída porcentual del caudal por cada 1 % menos de lluvia.
+	|
+
+Factor climático=
+	MAX(0.5, 1 - Elasticidad caudal precipitación * Variabilidad climática / 100)
+	~	Dmnl
+	~	Relación 15 (negativa): más déficit de precipitación, menor factor.
+	|
+
+Contaminación inicial=
+	1185
+	~	Fuente
+	~	OCDE (2021): al menos 1 185 fuentes en la cuenca del Rímac.
+	|
+
+Contaminación de la cuenca=
+	INTEG(Nuevas fuentes de contaminación - Remediación, Contaminación inicial)
+	~	Fuente
+	~	Q. Stock.
+	|
+
+Tasa de nuevas fuentes por persona=
+	0.0005
+	~	Fuente/Persona
+	~	Supuesto: 0.5 fuentes nuevas por cada 1000 habitantes nuevos.
+	|
+
+Nuevas fuentes de contaminación=
+	Crecimiento poblacional * Tasa de nuevas fuentes por persona
+	~	Fuente/Year
+	~	Relación 22.
+	|
+
+Tasa de remediación base=
+	0.015
+	~	1/Year
+	~	Supuesto.
+	|
+
+Incremento de la tasa de remediación=0
+	~	1/Year
+	~	POLÍTICA 2 (proteger fuentes). Ej.: 0.03.
+	|
+
+Remediación=
+	Contaminación de la cuenca * (Tasa de remediación base + STEP(Incremento de la tasa de remediación\
+		, Año de inicio de políticas))
+	~	Fuente/Year
+	~		|
+
+Sensibilidad a la contaminación=
+	0.1
+	~	Dmnl
+	~	Pérdida relativa de disponibilidad por cada +100 % de fuentes \
+		contaminantes.
+	|
+
+Factor de calidad=
+	MAX(0.5, 1 - Sensibilidad a la contaminación * (Contaminación de la cuenca - Contaminación inicial\
+		) / Contaminación inicial)
+	~	Dmnl
+	~	Relación 16.
+	|
+
+Índice de salud de fuentes=
+	INTEG(Recuperación de fuentes - Degradación de fuentes, 1)
+	~	Dmnl
+	~	Stock (1 = estado inicial de acuíferos y cuencas).
+	|
+
+Disponibilidad hídrica=
+	Disponibilidad hídrica potencial * Índice de salud de fuentes * Factor climático \
+		* Factor de calidad
+	~	m3/s
+	~	H. Relaciones 14, 15, 16 y 17.
+	|
+
+Intensidad de extracción adicional=
+	0.3
+	~	Dmnl
+	~	Relación 18: cuánto aumenta la extracción por cada punto de brecha \
+		percibida.
+	|
+
+Extracción total=
+	Producción de agua * (1 + Intensidad de extracción adicional * Brecha relativa percibida\
+		)
+	~	m3/s
+	~	Limitación: la extracción adicional presiona las fuentes pero no se suma \
+		a la oferta efectiva (se asume extracción no registrada o de bajo aporte).
+	|
+
+Fracción sostenible=
+	0.75
+	~	Dmnl
+	~	Supuesto: parte de la disponibilidad que se puede extraer sin degradar las \
+		fuentes.
+	|
+
+Presión de extracción=
+	ZIDZ(Extracción total, Fracción sostenible * Disponibilidad hídrica)
+	~	Dmnl
+	~	A. Mayor que 1 = sobreexplotación.
+	|
+
+Tasa de degradación=
+	0.04
+	~	1/Year
+	~	Supuesto: degradación anual por cada unidad de exceso de extracción.
+	|
+
+Degradación de fuentes=
+	Índice de salud de fuentes * Tasa de degradación * MAX(0, Presión de extracción \
+		- 1)
+	~	1/Year
+	~	Relación 17.
+	|
+
+Tiempo de recuperación de fuentes=
+	15
+	~	Year
+	~	Supuesto: retardo largo de recuperación de acuíferos.
+	|
+
+Recuperación de fuentes=
+	(1 - Índice de salud de fuentes) / Tiempo de recuperación de fuentes
+	~	1/Year
+	~		|
+
+Cobertura de agua potable=
+	1 - Población sin acceso / Población urbana
+	~	Dmnl
+	~	Indicador de salida.
+	|
+
+Año de inicio de políticas=
+	2027
+	~	Year
+	~	Año en que se activan las políticas (STEP). Con efecto nulo mientras sus \
+		metas valgan 0.
+	|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 2040
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 2024
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.0625
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Diagrama de Forrester
+$192-192-192,0,Times New Roman|10||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,150,0
+10,1,Población urbana,-1111,-193,62,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Población sin acceso,-1221,361,74,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Capacidad de producción,120,1159,83,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,4,Proyectos de oferta en ejecución,195,1434,110,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,5,Agua no facturada,1620,1159,65,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,6,Índice de salud de fuentes,-1246,918,92,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,7,Contaminación de la cuenca,-1221,1773,92,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,8,Inversión acumulada,1745,399,71,14,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+11,9,0,-1530,-190,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,10,Crecimiento poblacional,-1530,-166,77,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,11,0,-1530,361,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,12,Nuevas personas sin acceso,-1530,385,86,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,13,0,-880,361,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,14,Personas incorporadas al servicio,-880,385,107,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,15,0,-230,1159,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,16,Capacidad nueva,-230,1183,53,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,17,0,520,1159,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,18,Retiro de capacidad,520,1183,65,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,19,0,-230,1434,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,20,Inversión en oferta,-230,1458,65,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,21,0,720,1434,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,22,Valor de proyectos concluidos,720,1458,95,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,23,0,1295,1159,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,24,Deterioro de redes,1295,1183,62,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,25,0,1995,1159,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,26,Reducción de pérdidas,1995,1183,71,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,27,0,-1546,918,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,28,Recuperación de fuentes,-1546,935,77,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,29,0,-896,918,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,30,Degradación de fuentes,-896,935,74,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,31,0,-1546,1773,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,32,Nuevas fuentes de contaminación,-1546,1790,101,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,33,0,-871,1773,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,34,Remediación,-871,1790,41,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+11,35,0,1320,399,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,36,Inversión total,1320,423,53,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,37,Población inicial,-1109,-312,59,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,38,Tasa de crecimiento poblacional,-1528,-297,101,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,39,Litros por día por caudal unitario,545,133,110,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,40,Consumo base inicial,-280,-323,68,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,41,Tasa de crecimiento del consumo,120,-323,101,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,42,Meta de reducción del consumo,520,-323,95,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,43,Efecto de campañas de uso eficiente,545,-209,113,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,44,Tiempo transcurrido,-255,-95,65,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,45,Consumo base,195,-95,44,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,46,Sensibilidad del consumo a la brecha,720,19,116,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,47,Efecto de restricción,220,19,71,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,48,Consumo per cápita,-130,133,62,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,49,Demanda de agua potable,-130,247,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,50,Demanda sin restricción,470,247,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,51,Disponibilidad hídrica potencial,-771,1278,104,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,52,Fracción captable,295,1292,59,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,53,Producción de agua,-180,1292,62,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,54,Proporción de pérdidas físicas,2095,1424,98,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,55,Pérdidas físicas,1620,1424,56,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,56,Oferta efectiva,745,1292,53,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,57,Déficit potencial,470,361,59,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,58,Brecha de abastecimiento,-130,361,80,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,59,Brecha relativa,-130,475,53,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,60,Brecha relativa inicial,370,475,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,61,Tiempo de percepción,320,589,68,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,62,Tiempo de planificación,795,703,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,63,Brecha relativa percibida,-180,589,83,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,64,Brecha en planificación,795,589,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,65,Capacidad inicial,-280,1026,59,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,66,Costo de capacidad,695,1026,62,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,67,Tasa de depreciación de capacidad,195,1026,107,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,68,Tiempo de ejecución base,-280,1577,80,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,69,Reducción del tiempo de ejecución,195,1577,107,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,70,Tiempo mínimo de ejecución,670,1577,86,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,71,Tiempo de ejecución de proyectos,195,1691,104,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,72,Hm3 por año por caudal unitario,1645,-323,101,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,73,Metros cúbicos por hm3,2095,-323,74,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,74,Volumen facturado,1220,-190,59,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,75,Tarifa media,1220,-323,44,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,76,Ingresos de la empresa,1720,-190,74,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,77,Fracción de ingresos reinvertida,2120,-57,104,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,78,Inversión propia,1645,-57,56,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,79,Financiamiento externo base,1145,-57,89,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,80,Sensibilidad del financiamiento,2070,57,101,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,81,Brecha de referencia,1120,171,68,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,82,Fracción sin acceso de referencia,2047,269,107,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,83,Peso de la brecha en la presión,2045,171,101,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,84,Presión de inversión,1545,171,68,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,85,Financiamiento externo,1420,57,74,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,86,Fracción base a pérdidas,1145,532,80,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,87,Incremento de fracción a pérdidas,1695,532,107,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,88,Fracción de inversión a pérdidas,1395,646,104,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,89,Fracción de inversión a conexiones,2020,646,110,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,90,Fracción de inversión a oferta,1695,760,98,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,91,Inversión en pérdidas,1170,874,71,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,92,Inversión en conexiones,1720,874,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,93,Agua no facturada inicial,1620,1292,83,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,94,Tasa de deterioro de redes,1145,1026,86,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,95,Costo por punto porcentual de pérdida,1670,1026,119,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,96,Pérdida mínima,2145,1026,50,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,97,Población sin acceso inicial,-1078,206,92,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,98,Personas por vivienda,-1315,288,71,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,99,Fracción informal base,-1400,-140,74,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,100,Reducción del crecimiento informal,-1197,116,110,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,101,Fracción de crecimiento informal,-1349,-23,104,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,102,Expansión urbana informal,-1439,118,83,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,103,Soles por MSol,-736,548,50,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,104,Costo por persona conectada,-977,553,89,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,105,Variabilidad climática,-1271,1507,74,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,106,Tendencia climática,-1621,1621,65,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,107,Intensidad de sequía,-1346,1621,68,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,108,Año de inicio de sequía,-1071,1621,77,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,109,Duración de sequía,-796,1621,62,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,110,Elasticidad caudal precipitación,-1621,1507,104,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,111,Factor climático,-1571,1393,56,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,112,Contaminación inicial,-1196,1906,71,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,113,Tasa de nuevas fuentes por persona,-1571,1906,110,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,114,Tasa de remediación base,-871,1906,80,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,115,Incremento de la tasa de remediación,-621,2001,116,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,116,Sensibilidad a la contaminación,-821,1507,101,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,117,Factor de calidad,-1046,1393,59,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,118,Disponibilidad hídrica,-1246,1278,74,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,119,Intensidad de extracción adicional,-896,1165,110,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,120,Extracción total,-1446,1165,56,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,121,Fracción sostenible,-814,1070,65,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,122,Presión de extracción,-1246,1051,71,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,123,Tasa de degradación,-946,785,65,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,124,Tiempo de recuperación de fuentes,-1571,785,107,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,125,Cobertura de agua potable,-1530,513,83,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,126,Año de inicio de políticas,870,-323,86,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,127,Time,-105,-209,20,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,128,INITIAL TIME,-430,-209,44,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,129,TIME STEP,870,-209,35,10,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+12,130,48,-1645,-190,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,131,48,-1645,361,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,132,48,-765,361,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,133,48,-345,1159,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,134,48,635,1159,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,135,48,-345,1434,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,136,48,835,1434,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,137,48,1180,1159,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,138,48,2110,1159,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,139,48,-1661,918,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,140,48,-781,918,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,141,48,-1661,1773,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,142,48,-756,1773,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,143,48,1205,399,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,144,130,9,4,0,0,22,0,0,0,-1--1--1,,1|(-1585,-190)|
+1,145,131,11,4,0,0,22,0,0,0,-1--1--1,,1|(-1585,361)|
+1,146,13,132,4,0,0,22,0,0,0,-1--1--1,,1|(-825,361)|
+1,147,133,15,4,0,0,22,0,0,0,-1--1--1,,1|(-286,1159)|
+1,148,17,134,4,0,0,22,0,0,0,-1--1--1,,1|(575,1159)|
+1,149,135,19,4,0,0,22,0,0,0,-1--1--1,,1|(-286,1434)|
+1,150,21,136,4,0,0,22,0,0,0,-1--1--1,,1|(775,1434)|
+1,151,137,23,4,0,0,22,0,0,0,-1--1--1,,1|(1239,1159)|
+1,152,25,138,4,0,0,22,0,0,0,-1--1--1,,1|(2050,1159)|
+1,153,139,27,4,0,0,22,0,0,0,-1--1--1,,1|(-1601,918)|
+1,154,29,140,4,0,0,22,0,0,0,-1--1--1,,1|(-841,918)|
+1,155,141,31,4,0,0,22,0,0,0,-1--1--1,,1|(-1601,1773)|
+1,156,33,142,4,0,0,22,0,0,0,-1--1--1,,1|(-816,1773)|
+1,157,143,35,4,0,0,22,0,0,0,-1--1--1,,1|(1264,399)|
+1,158,9,1,4,0,0,22,0,0,0,-1--1--1,,1|(-1348,-190)|
+1,159,11,2,4,0,0,22,0,0,0,-1--1--1,,1|(-1409,361)|
+1,160,2,13,4,0,0,22,0,0,0,-1--1--1,,1|(-1017,361)|
+1,161,15,3,4,0,0,22,0,0,0,-1--1--1,,1|(-94,1159)|
+1,162,3,17,4,0,0,22,0,0,0,-1--1--1,,1|(358,1159)|
+1,163,19,4,4,0,0,22,0,0,0,-1--1--1,,1|(-70,1434)|
+1,164,23,5,4,0,0,22,0,0,0,-1--1--1,,1|(1428,1159)|
+1,165,5,25,4,0,0,22,0,0,0,-1--1--1,,1|(1837,1159)|
+1,166,27,6,4,0,0,22,0,0,0,-1--1--1,,1|(-1439,918)|
+1,167,6,29,4,0,0,22,0,0,0,-1--1--1,,1|(-1028,918)|
+1,168,31,7,4,0,0,22,0,0,0,-1--1--1,,1|(-1426,1773)|
+1,169,7,33,4,0,0,22,0,0,0,-1--1--1,,1|(-1003,1773)|
+1,170,35,8,4,0,0,22,0,0,0,-1--1--1,,1|(1500,399)|
+1,171,37,1,1,0,0,0,0,192,1,-1--1--1,,1|(-1124,-259)|
+1,172,38,9,1,0,0,0,0,192,0,-1--1--1,,1|(-1532,-253)|
+1,173,1,9,1,0,43,0,0,192,0,-1--1--1,,1|(-1299,-216)|
+1,174,42,43,1,0,0,0,0,192,0,-1--1--1,,1|(525,-265)|
+1,175,126,43,1,0,0,0,0,192,0,-1--1--1,,1|(700,-286)|
+1,176,128,44,1,0,0,0,0,192,0,-1--1--1,,1|(-350,-142)|
+1,177,127,44,1,0,0,0,0,192,0,-1--1--1,,1|(-187,-161)|
+1,178,43,45,1,0,0,0,0,192,0,-1--1--1,,1|(363,-173)|
+1,179,41,45,1,0,0,0,0,192,0,-1--1--1,,1|(143,-205)|
+1,180,40,45,1,0,0,0,0,192,0,-1--1--1,,1|(-57,-181)|
+1,181,44,45,1,0,0,0,0,192,0,-1--1--1,,1|(-30,-68)|
+1,182,46,47,1,0,0,0,0,192,0,-1--1--1,,1|(470,-11)|
+1,183,63,47,1,0,45,0,0,192,0,-1--1--1,,1|(54,328)|
+1,184,47,48,1,0,43,0,0,192,0,-1--1--1,,1|(38,55)|
+1,185,45,48,1,0,0,0,0,192,0,-1--1--1,,1|(18,-1)|
+1,186,39,49,1,0,0,0,0,192,0,-1--1--1,,1|(200,149)|
+1,187,48,49,1,0,43,0,0,192,0,-1--1--1,,1|(-137,190)|
+1,188,1,49,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,189,39,50,1,0,0,0,0,192,0,-1--1--1,,1|(500,185)|
+1,190,1,50,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,191,45,50,1,0,0,0,0,192,0,-1--1--1,,1|(311,92)|
+1,192,3,53,1,0,43,0,0,192,0,-1--1--1,,1|(-38,1207)|
+1,193,118,53,1,0,43,0,0,192,0,-1--1--1,,1|(-701,1350)|
+1,194,52,53,1,0,0,0,0,192,0,-1--1--1,,1|(57,1263)|
+1,195,54,55,1,0,0,0,0,192,0,-1--1--1,,1|(1857,1396)|
+1,196,5,55,1,0,43,0,0,192,0,-1--1--1,,1|(1604,1292)|
+1,197,53,56,1,0,43,0,0,192,0,-1--1--1,,1|(282,1347)|
+1,198,55,56,1,0,45,0,0,192,0,-1--1--1,,1|(1190,1306)|
+1,199,50,57,1,0,0,0,0,192,0,-1--1--1,,1|(463,304)|
+1,200,56,57,1,0,0,0,0,192,0,-1--1--1,,1|(663,810)|
+1,201,49,58,1,0,43,0,0,192,0,-1--1--1,,1|(-137,304)|
+1,202,56,58,0,0,45,0,0,192,0,-1--1--1,,1|(0,0)|
+1,203,58,59,1,0,0,0,0,192,0,-1--1--1,,1|(-137,418)|
+1,204,49,59,1,0,0,0,0,192,0,-1--1--1,,1|(-144,361)|
+1,205,60,63,1,0,0,0,0,192,0,-1--1--1,,1|(88,499)|
+1,206,61,63,1,0,0,0,0,192,0,-1--1--1,,1|(70,559)|
+1,207,59,63,1,0,0,0,0,192,0,-1--1--1,,1|(-162,529)|
+1,208,60,64,1,0,0,0,0,192,0,-1--1--1,,1|(575,557)|
+1,209,62,64,1,0,0,0,0,192,0,-1--1--1,,1|(801,646)|
+1,210,59,64,1,0,0,0,0,192,0,-1--1--1,,1|(325,587)|
+1,211,65,3,1,0,0,0,0,192,1,-1--1--1,,1|(-88,1116)|
+1,212,21,15,1,0,43,0,0,192,0,-1--1--1,,1|(261,1239)|
+1,213,66,15,1,0,45,0,0,192,0,-1--1--1,,1|(224,1037)|
+1,214,67,17,1,0,0,0,0,192,0,-1--1--1,,1|(349,1112)|
+1,215,3,17,1,0,0,0,0,192,0,-1--1--1,,1|(320,1183)|
+1,216,69,71,1,0,0,0,0,192,0,-1--1--1,,1|(188,1634)|
+1,217,70,71,1,0,0,0,0,192,0,-1--1--1,,1|(425,1605)|
+1,218,126,71,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,219,68,71,1,0,0,0,0,192,0,-1--1--1,,1|(-50,1662)|
+1,220,71,21,1,0,45,0,0,192,0,-1--1--1,,1|(472,1594)|
+1,221,19,21,1,0,0,0,0,192,0,-1--1--1,,1|(245,1491)|
+1,222,68,4,1,0,0,0,0,192,1,-1--1--1,,1|(-34,1534)|
+1,223,19,4,1,0,0,0,0,192,1,-1--1--1,,1|(-18,1460)|
+1,224,53,74,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,225,5,74,0,0,45,0,0,192,0,-1--1--1,,1|(0,0)|
+1,226,72,76,1,0,0,0,0,192,0,-1--1--1,,1|(1674,-252)|
+1,227,73,76,1,0,0,0,0,192,0,-1--1--1,,1|(1899,-279)|
+1,228,74,76,1,0,43,0,0,192,0,-1--1--1,,1|(1470,-160)|
+1,229,103,76,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,230,75,76,1,0,43,0,0,192,0,-1--1--1,,1|(1462,-227)|
+1,231,77,78,1,0,0,0,0,192,0,-1--1--1,,1|(1882,-86)|
+1,232,76,78,1,0,43,0,0,192,0,-1--1--1,,1|(1674,-128)|
+1,233,82,84,1,0,0,0,0,192,0,-1--1--1,,1|(1801,189)|
+1,234,83,84,1,0,0,0,0,192,0,-1--1--1,,1|(1795,141)|
+1,235,64,84,1,0,43,0,0,192,0,-1--1--1,,1|(1195,425)|
+1,236,81,84,1,0,0,0,0,192,0,-1--1--1,,1|(1332,196)|
+1,237,2,84,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,238,1,84,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,239,80,85,1,0,0,0,0,192,0,-1--1--1,,1|(1745,18)|
+1,240,79,85,1,0,0,0,0,192,0,-1--1--1,,1|(1275,16)|
+1,241,84,85,1,0,43,0,0,192,0,-1--1--1,,1|(1489,106)|
+1,242,85,35,1,0,43,0,0,192,0,-1--1--1,,1|(1349,222)|
+1,243,78,35,1,0,43,0,0,192,0,-1--1--1,,1|(1455,151)|
+1,244,89,88,1,0,0,0,0,192,0,-1--1--1,,1|(1707,608)|
+1,245,87,88,1,0,0,0,0,192,0,-1--1--1,,1|(1538,571)|
+1,246,126,88,1,0,0,0,0,192,0,-1--1--1,,1|(1074,193)|
+1,247,86,88,1,0,0,0,0,192,0,-1--1--1,,1|(1263,604)|
+1,248,89,90,1,0,0,0,0,192,0,-1--1--1,,1|(1850,683)|
+1,249,88,90,1,0,0,0,0,192,0,-1--1--1,,1|(1538,721)|
+1,250,90,19,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,251,35,19,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,252,88,91,1,0,0,0,0,192,0,-1--1--1,,1|(1268,746)|
+1,253,35,91,1,0,43,0,0,192,0,-1--1--1,,1|(1216,627)|
+1,254,89,92,1,0,0,0,0,192,0,-1--1--1,,1|(1856,742)|
+1,255,35,92,1,0,43,0,0,192,0,-1--1--1,,1|(1491,660)|
+1,256,93,5,1,0,0,0,0,192,1,-1--1--1,,1|(1627,1225)|
+1,257,94,23,1,0,0,0,0,192,0,-1--1--1,,1|(1212,1101)|
+1,258,5,23,1,0,0,0,0,192,0,-1--1--1,,1|(1457,1139)|
+1,259,129,23,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,260,95,25,1,0,0,0,0,192,0,-1--1--1,,1|(1824,1112)|
+1,261,91,25,1,0,43,0,0,192,0,-1--1--1,,1|(1565,1066)|
+1,262,5,25,1,0,0,0,0,192,0,-1--1--1,,1|(1807,1181)|
+1,263,96,25,1,0,0,0,0,192,0,-1--1--1,,1|(2062,1083)|
+1,264,129,25,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,265,97,2,1,0,0,0,0,192,1,-1--1--1,,1|(-1155,274)|
+1,266,100,101,1,0,0,0,0,192,0,-1--1--1,,1|(-1259,19)|
+1,267,126,101,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,268,99,101,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,269,101,102,1,0,0,0,0,192,0,-1--1--1,,1|(-1409,16)|
+1,270,9,102,1,0,0,0,0,192,0,-1--1--1,,1|(-1503,-26)|
+1,271,98,102,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,272,63,11,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,273,102,11,1,0,43,0,0,192,0,-1--1--1,,1|(-1517,237)|
+1,274,9,11,1,0,0,0,0,192,0,-1--1--1,,1|(-1564,85)|
+1,275,98,11,1,0,0,0,0,192,0,-1--1--1,,1|(-1432,315)|
+1,276,104,13,1,0,0,0,0,192,0,-1--1--1,,1|(-915,467)|
+1,277,92,13,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,278,2,13,1,0,0,0,0,192,0,-1--1--1,,1|(-1053,385)|
+1,279,103,13,1,0,0,0,0,192,0,-1--1--1,,1|(-791,444)|
+1,280,129,13,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,281,108,105,1,0,0,0,0,192,0,-1--1--1,,1|(-1165,1552)|
+1,282,107,105,1,0,0,0,0,192,0,-1--1--1,,1|(-1302,1568)|
+1,283,44,105,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,284,106,105,1,0,0,0,0,192,0,-1--1--1,,1|(-1440,1585)|
+1,285,109,105,1,0,0,0,0,192,0,-1--1--1,,1|(-1027,1535)|
+1,286,110,111,1,0,0,0,0,192,0,-1--1--1,,1|(-1590,1453)|
+1,287,105,111,1,0,45,0,0,192,0,-1--1--1,,1|(-1415,1432)|
+1,288,112,7,1,0,0,0,0,192,1,-1--1--1,,1|(-1201,1838)|
+1,289,113,31,1,0,0,0,0,192,0,-1--1--1,,1|(-1551,1841)|
+1,290,9,31,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,291,115,33,1,0,0,0,0,192,0,-1--1--1,,1|(-733,1872)|
+1,292,7,33,1,0,0,0,0,192,0,-1--1--1,,1|(-1046,1794)|
+1,293,126,33,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,294,114,33,1,0,0,0,0,192,0,-1--1--1,,1|(-864,1839)|
+1,295,116,117,1,0,0,0,0,192,0,-1--1--1,,1|(-927,1436)|
+1,296,7,117,1,0,45,0,0,192,0,-1--1--1,,1|(-1111,1593)|
+1,297,112,117,1,0,0,0,0,192,0,-1--1--1,,1|(-1091,1658)|
+1,298,51,118,1,0,0,0,0,192,0,-1--1--1,,1|(-1009,1250)|
+1,299,6,118,1,0,43,0,0,192,0,-1--1--1,,1|(-1268,1098)|
+1,300,117,118,1,0,43,0,0,192,0,-1--1--1,,1|(-1140,1324)|
+1,301,111,118,1,0,43,0,0,192,0,-1--1--1,,1|(-1402,1355)|
+1,302,119,120,1,0,0,0,0,192,0,-1--1--1,,1|(-1171,1132)|
+1,303,63,120,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,304,53,120,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,305,118,122,1,0,0,0,0,192,0,-1--1--1,,1|(-1233,1165)|
+1,306,121,122,1,0,0,0,0,192,0,-1--1--1,,1|(-1034,1036)|
+1,307,120,122,1,0,43,0,0,192,0,-1--1--1,,1|(-1340,1120)|
+1,308,6,29,1,0,0,0,0,192,0,-1--1--1,,1|(-1071,939)|
+1,309,122,29,1,0,43,0,0,192,0,-1--1--1,,1|(-1064,1005)|
+1,310,123,29,1,0,0,0,0,192,0,-1--1--1,,1|(-929,854)|
+1,311,124,27,1,0,0,0,0,192,0,-1--1--1,,1|(-1567,853)|
+1,312,6,27,1,0,0,0,0,192,0,-1--1--1,,1|(-1396,900)|
+1,313,2,125,1,0,0,0,0,192,0,-1--1--1,,1|(-1388,415)|
+1,314,1,125,1,0,0,0,0,192,0,-1--1--1,,1|(-1376,142)|
+1,315,14,2,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,316,18,3,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,317,22,4,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,318,26,5,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,319,30,6,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,320,34,7,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,321,128,127,0,0,0,0,0,64,1,-1--1--1,,1|(0,0)|
+///---\\\
+:L<%^E!@
+1:E0_Validacion.vdfx
+1:Sens_Consumo_Menos20.vdfx
+1:Sens_Consumo_Mas20.vdfx
+1:E8_BaseAlt.vdfx
+1:E7_Combinado.vdfx
+1:E6_Sequia.vdfx
+1:E5_Ejecucion.vdfx
+1:E4_Informal.vdfx
+1:E3_Consumo.vdfx
+1:E2_Remediacion.vdfx
+1:E1_Perdidas.vdfx
+1:E0_Base.vdfx
+4:Time
+5:Brecha de abastecimiento
+9:E0_Validacion
+19:150,0
+24:2024
+25:2040
+26:2040
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
+128:0

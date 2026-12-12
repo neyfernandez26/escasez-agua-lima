@@ -1,0 +1,698 @@
+[
+  {
+    "name": "Población urbana",
+    "equation": "INTEG(Crecimiento poblacional, Población inicial)",
+    "unit": "Persona",
+    "note": "P. Stock. Población de Lima Metropolitana y Callao en el ámbito de  \t\tSEDAPAL."
+  },
+  {
+    "name": "Población inicial",
+    "equation": "1.07e+07",
+    "unit": "Persona",
+    "note": "Mesa de Concertación et al. (2025)."
+  },
+  {
+    "name": "Crecimiento poblacional",
+    "equation": "Población urbana * Tasa de crecimiento poblacional",
+    "unit": "Persona/Year",
+    "note": "Flujo de entrada de P."
+  },
+  {
+    "name": "Tasa de crecimiento poblacional",
+    "equation": "0.011",
+    "unit": "1/Year",
+    "note": "Supuesto de calibración. Rango de sensibilidad 0.008 a 0.015."
+  },
+  {
+    "name": "Litros por día por caudal unitario",
+    "equation": "8.64e+07",
+    "unit": "L/Day/(m3/s)",
+    "note": "Conversión de unidades: 1 m3/s = 86 400 000 L/día."
+  },
+  {
+    "name": "Consumo base inicial",
+    "equation": "210",
+    "unit": "L/Persona/Day",
+    "note": "Consumo neto calibrado. La dotación bruta citada (250 L/hab/día,  \t\tAmérica TV s. f.) incluye pérdidas físicas."
+  },
+  {
+    "name": "Tasa de crecimiento del consumo",
+    "equation": "0.012",
+    "unit": "1/Year",
+    "note": "Supuesto de calibración: reproduce el aumento de demanda de +11.4 m3/s al  \t\t2040 (SEDAPAL)."
+  },
+  {
+    "name": "Meta de reducción del consumo",
+    "equation": "0",
+    "unit": "Dmnl",
+    "note": "POLÍTICA 3 (gestión de la demanda). 0 = sin política. Ej.: 0.10 = 10 %  \t\tmenos de consumo base."
+  },
+  {
+    "name": "Efecto de campañas de uso eficiente",
+    "equation": "STEP(MIN(1, MAX(0, Meta de reducción del consumo)), Año de inicio de políticas)",
+    "unit": "Dmnl",
+    "note": ""
+  },
+  {
+    "name": "Tiempo transcurrido",
+    "equation": "Time - INITIAL TIME",
+    "unit": "Year",
+    "note": "Años desde el inicio de la simulación."
+  },
+  {
+    "name": "Consumo base",
+    "equation": "Consumo base inicial * EXP(Tasa de crecimiento del consumo * Tiempo transcurrido) *  \t\t(1 - Efecto de campañas de uso eficiente)",
+    "unit": "L/Persona/Day",
+    "note": ""
+  },
+  {
+    "name": "Sensibilidad del consumo a la brecha",
+    "equation": "0.5",
+    "unit": "Dmnl",
+    "note": "Relación 19. Reducción relativa del consumo por cada punto relativo de  \t\tbrecha percibida."
+  },
+  {
+    "name": "Efecto de restricción",
+    "equation": "MAX(0.5, 1 - Sensibilidad del consumo a la brecha * Brecha relativa percibida)",
+    "unit": "Dmnl",
+    "note": ""
+  },
+  {
+    "name": "Consumo per cápita",
+    "equation": "Consumo base * Efecto de restricción",
+    "unit": "L/Persona/Day",
+    "note": "C."
+  },
+  {
+    "name": "Demanda de agua potable",
+    "equation": "Población urbana * Consumo per cápita / Litros por día por caudal unitario",
+    "unit": "m3/s",
+    "note": "D. Relaciones 1 y 2."
+  },
+  {
+    "name": "Demanda sin restricción",
+    "equation": "Población urbana * Consumo base / Litros por día por caudal unitario",
+    "unit": "m3/s",
+    "note": "Indicador de validación: su aumento al 2040 debe ser cercano a +11.4 m3/s  \t\t(SEDAPAL)."
+  },
+  {
+    "name": "Disponibilidad hídrica potencial",
+    "equation": "35.2",
+    "unit": "m3/s",
+    "note": "OCDE (2021): 1 109 hm3 de disponibilidad total = 35.2 m3/s."
+  },
+  {
+    "name": "Fracción captable",
+    "equation": "0.9",
+    "unit": "Dmnl",
+    "note": "Supuesto: parte de la disponibilidad que puede captarse técnicamente."
+  },
+  {
+    "name": "Producción de agua",
+    "equation": "MIN(Capacidad de producción, Fracción captable * Disponibilidad hídrica)",
+    "unit": "m3/s",
+    "note": ""
+  },
+  {
+    "name": "Proporción de pérdidas físicas",
+    "equation": "0.6",
+    "unit": "Dmnl",
+    "note": "Supuesto: fracción del agua no facturada que son fugas (el resto es  \t\tpérdida comercial)."
+  },
+  {
+    "name": "Pérdidas físicas",
+    "equation": "Agua no facturada * Proporción de pérdidas físicas",
+    "unit": "Dmnl",
+    "note": ""
+  },
+  {
+    "name": "Oferta efectiva",
+    "equation": "Producción de agua * (1 - Pérdidas físicas)",
+    "unit": "m3/s",
+    "note": "S. Relaciones 11 y 14."
+  },
+  {
+    "name": "Déficit potencial",
+    "equation": "MAX(0, Demanda sin restricción - Oferta efectiva)",
+    "unit": "m3/s",
+    "note": "Indicador: necesidad no restringida frente a la oferta (no confundir con  \t\tla brecha de la demanda ajustada)."
+  },
+  {
+    "name": "Brecha de abastecimiento",
+    "equation": "Demanda de agua potable - Oferta efectiva",
+    "unit": "m3/s",
+    "note": "G = D - S. Relaciones 3 y 4."
+  },
+  {
+    "name": "Brecha relativa",
+    "equation": "MIN(1, MAX(0, ZIDZ(Brecha de abastecimiento, Demanda de agua potable)))",
+    "unit": "Dmnl",
+    "note": ""
+  },
+  {
+    "name": "Brecha relativa inicial",
+    "equation": "0.1466",
+    "unit": "Dmnl",
+    "note": "Valor inicial de los suavizados: brecha relativa calculada en t0 (3.54 /  \t\t24.11), para evitar un transitorio."
+  },
+  {
+    "name": "Tiempo de percepción",
+    "equation": "1",
+    "unit": "Year",
+    "note": "Retardo con que la brecha se percibe en consumo, extracción y acceso."
+  },
+  {
+    "name": "Tiempo de planificación",
+    "equation": "2",
+    "unit": "Year",
+    "note": "Retardo de la relación 6 (brecha a inversión)."
+  },
+  {
+    "name": "Brecha relativa percibida",
+    "equation": "SMOOTHI(Brecha relativa, Tiempo de percepción, Brecha relativa inicial)",
+    "unit": "Dmnl",
+    "note": "Suavizado de 1.er orden. Rompe el lazo algebraico de B2, R2."
+  },
+  {
+    "name": "Brecha en planificación",
+    "equation": "SMOOTHI(Brecha relativa, Tiempo de planificación, Brecha relativa inicial)",
+    "unit": "Dmnl",
+    "note": "Brecha con demora para la decisión de inversión."
+  },
+  {
+    "name": "Capacidad inicial",
+    "equation": "25.45",
+    "unit": "m3/s",
+    "note": "802.6 hm3/año de producción 2023 = 25.45 m3/s."
+  },
+  {
+    "name": "Capacidad de producción",
+    "equation": "INTEG(Capacidad nueva - Retiro de capacidad, Capacidad inicial)",
+    "unit": "m3/s",
+    "note": "Stock de capacidad de producción de agua potable."
+  },
+  {
+    "name": "Capacidad nueva",
+    "equation": "Valor de proyectos concluidos / Costo de capacidad",
+    "unit": "m3/s/Year",
+    "note": ""
+  },
+  {
+    "name": "Costo de capacidad",
+    "equation": "1200",
+    "unit": "MSoles/(m3/s)",
+    "note": "Supuesto: fuente + planta + conducción + almacenamiento por m3/s."
+  },
+  {
+    "name": "Tasa de depreciación de capacidad",
+    "equation": "0.015",
+    "unit": "1/Year",
+    "note": "Supuesto: obsolescencia de plantas y conducciones."
+  },
+  {
+    "name": "Retiro de capacidad",
+    "equation": "Capacidad de producción * Tasa de depreciación de capacidad",
+    "unit": "m3/s/Year",
+    "note": ""
+  },
+  {
+    "name": "Tiempo de ejecución base",
+    "equation": "6",
+    "unit": "Year",
+    "note": "Retardo de la relación 8: ciclo de proyectos de varios años."
+  },
+  {
+    "name": "Reducción del tiempo de ejecución",
+    "equation": "0",
+    "unit": "Year",
+    "note": "POLÍTICA 5 (acortar demoras). Ej.: 2 = proyectos 2 años más rápidos."
+  },
+  {
+    "name": "Tiempo mínimo de ejecución",
+    "equation": "1",
+    "unit": "Year",
+    "note": "Supuesto de seguridad (no es un dato observado): evita demoras nulas o  \t\tnegativas."
+  },
+  {
+    "name": "Tiempo de ejecución de proyectos",
+    "equation": "MAX(Tiempo mínimo de ejecución, Tiempo de ejecución base - STEP(Reducción del tiempo de ejecución \t\t, Año de inicio de políticas))",
+    "unit": "Year",
+    "note": ""
+  },
+  {
+    "name": "Valor de proyectos concluidos",
+    "equation": "DELAY3(Inversión en oferta, Tiempo de ejecución de proyectos)",
+    "unit": "MSoles/Year",
+    "note": "Relación 8 con demora de 3.er orden."
+  },
+  {
+    "name": "Proyectos de oferta en ejecución",
+    "equation": "INTEG(Inversión en oferta - Valor de proyectos concluidos, Inversión en oferta * Tiempo de ejecución base \t\t)",
+    "unit": "MSoles",
+    "note": "Stock de obras en ejecución. Indicador que coincide con la suma de las  \t\ttres etapas internas de DELAY3 (misma entrada y salida)."
+  },
+  {
+    "name": "Hm3 por año por caudal unitario",
+    "equation": "31.536",
+    "unit": "hm3/Year/(m3/s)",
+    "note": "Conversión: 1 m3/s durante un año = 31.536 hm3."
+  },
+  {
+    "name": "Metros cúbicos por hm3",
+    "equation": "1e+06",
+    "unit": "m3/hm3",
+    "note": "Conversión."
+  },
+  {
+    "name": "Volumen facturado",
+    "equation": "Producción de agua * (1 - Agua no facturada)",
+    "unit": "m3/s",
+    "note": ""
+  },
+  {
+    "name": "Tarifa media",
+    "equation": "3.2",
+    "unit": "Soles/m3",
+    "note": "Supuesto: ingreso medio por m3 facturado (solo agua potable)."
+  },
+  {
+    "name": "Ingresos de la empresa",
+    "equation": "Volumen facturado * Hm3 por año por caudal unitario * Metros cúbicos por hm3 * Tarifa media \t\t / Soles por MSol",
+    "unit": "MSoles/Year",
+    "note": "R. Relaciones 12 y 13."
+  },
+  {
+    "name": "Fracción de ingresos reinvertida",
+    "equation": "0.3",
+    "unit": "Dmnl",
+    "note": "Supuesto: parte de los ingresos que financia obras (tarifa baja limita la  \t\tinversión)."
+  },
+  {
+    "name": "Inversión propia",
+    "equation": "Ingresos de la empresa * Fracción de ingresos reinvertida",
+    "unit": "MSoles/Year",
+    "note": ""
+  },
+  {
+    "name": "Financiamiento externo base",
+    "equation": "700",
+    "unit": "MSoles/Year",
+    "note": "Supuesto: transferencias, Invierte.pe, Banco Mundial, JICA."
+  },
+  {
+    "name": "Sensibilidad del financiamiento",
+    "equation": "0.5",
+    "unit": "Dmnl",
+    "note": "Cuánto responde el financiamiento externo a la presión de inversión."
+  },
+  {
+    "name": "Brecha de referencia",
+    "equation": "0.15",
+    "unit": "Dmnl",
+    "note": "Brecha relativa inicial usada para normalizar la presión."
+  },
+  {
+    "name": "Fracción sin acceso de referencia",
+    "equation": "0.14",
+    "unit": "Dmnl",
+    "note": "N / P inicial (1.5 M / 10.7 M)."
+  },
+  {
+    "name": "Peso de la brecha en la presión",
+    "equation": "0.5",
+    "unit": "Dmnl",
+    "note": "Peso de G frente a N en la presión de inversión."
+  },
+  {
+    "name": "Presión de inversión",
+    "equation": "Peso de la brecha en la presión * Brecha en planificación / Brecha de referencia + \t\t (1 - Peso de la brecha en la presión) * (Población sin acceso / Población urbana \t\t) / Fracción sin acceso de referencia",
+    "unit": "Dmnl",
+    "note": "Relaciones 6 y 7."
+  },
+  {
+    "name": "Financiamiento externo",
+    "equation": "Financiamiento externo base * MAX(0, 1 + Sensibilidad del financiamiento * (Presión de inversión \t\t - 1))",
+    "unit": "MSoles/Year",
+    "note": ""
+  },
+  {
+    "name": "Inversión total",
+    "equation": "Inversión propia + Financiamiento externo",
+    "unit": "MSoles/Year",
+    "note": "I. Relación 13."
+  },
+  {
+    "name": "Inversión acumulada",
+    "equation": "INTEG(Inversión total, 0)",
+    "unit": "MSoles",
+    "note": "Referencia de validación: requerimiento de S/ 23 257.5 M al 2030 (agua y  \t\tsaneamiento)."
+  },
+  {
+    "name": "Fracción base a pérdidas",
+    "equation": "0.2",
+    "unit": "Dmnl",
+    "note": "Reparto de la inversión: reducción de pérdidas."
+  },
+  {
+    "name": "Incremento de fracción a pérdidas",
+    "equation": "0",
+    "unit": "Dmnl",
+    "note": "POLÍTICA 1 (reducir agua no facturada). Ej.: 0.15."
+  },
+  {
+    "name": "Fracción de inversión a pérdidas",
+    "equation": "MIN(1 - Fracción de inversión a conexiones, MAX(0, Fracción base a pérdidas + STEP \t\t(Incremento de fracción a pérdidas, Año de inicio de políticas)))",
+    "unit": "Dmnl",
+    "note": ""
+  },
+  {
+    "name": "Fracción de inversión a conexiones",
+    "equation": "0.25",
+    "unit": "Dmnl",
+    "note": "Reparto de la inversión: redes y conexiones domiciliarias."
+  },
+  {
+    "name": "Fracción de inversión a oferta",
+    "equation": "1 - Fracción de inversión a pérdidas - Fracción de inversión a conexiones",
+    "unit": "Dmnl",
+    "note": "El resto va a nueva oferta."
+  },
+  {
+    "name": "Inversión en oferta",
+    "equation": "Inversión total * Fracción de inversión a oferta",
+    "unit": "MSoles/Year",
+    "note": ""
+  },
+  {
+    "name": "Inversión en pérdidas",
+    "equation": "Inversión total * Fracción de inversión a pérdidas",
+    "unit": "MSoles/Year",
+    "note": ""
+  },
+  {
+    "name": "Inversión en conexiones",
+    "equation": "Inversión total * Fracción de inversión a conexiones",
+    "unit": "MSoles/Year",
+    "note": ""
+  },
+  {
+    "name": "Agua no facturada",
+    "equation": "INTEG(Deterioro de redes - Reducción de pérdidas, Agua no facturada inicial)",
+    "unit": "Dmnl",
+    "note": "L. Stock (fracción de lo producido). 31.9 % en 2023."
+  },
+  {
+    "name": "Agua no facturada inicial",
+    "equation": "0.319",
+    "unit": "Dmnl",
+    "note": "Cálculo propio a partir de Mesa de Concertación et al. (2025)."
+  },
+  {
+    "name": "Tasa de deterioro de redes",
+    "equation": "0.004",
+    "unit": "1/Year",
+    "note": "Supuesto: envejecimiento de redes (0.4 puntos porcentuales por año)."
+  },
+  {
+    "name": "Deterioro de redes",
+    "equation": "MIN(Tasa de deterioro de redes, MAX(0, 1 - Agua no facturada) / TIME STEP)",
+    "unit": "1/Year",
+    "note": "El límite evita fracciones mayores que 1 en pruebas extremas."
+  },
+  {
+    "name": "Costo por punto porcentual de pérdida",
+    "equation": "250",
+    "unit": "MSoles",
+    "note": "Supuesto: costo de bajar 1 punto porcentual el agua no facturada."
+  },
+  {
+    "name": "Pérdida mínima",
+    "equation": "0.15",
+    "unit": "Dmnl",
+    "note": "Piso técnico del agua no facturada."
+  },
+  {
+    "name": "Reducción de pérdidas",
+    "equation": "MIN(Inversión en pérdidas / Costo por punto porcentual de pérdida / 100, MAX(Agua no facturada \t\t - Pérdida mínima, 0) / TIME STEP)",
+    "unit": "1/Year",
+    "note": "Relación 10."
+  },
+  {
+    "name": "Población sin acceso inicial",
+    "equation": "1.5e+06",
+    "unit": "Persona",
+    "note": "Mesa de Concertación et al. (2025)."
+  },
+  {
+    "name": "Población sin acceso",
+    "equation": "INTEG(Nuevas personas sin acceso - Personas incorporadas al servicio, Población sin acceso inicial \t\t)",
+    "unit": "Persona",
+    "note": "N. Stock."
+  },
+  {
+    "name": "Personas por vivienda",
+    "equation": "3.7",
+    "unit": "Persona/Vivienda",
+    "note": "Supuesto."
+  },
+  {
+    "name": "Fracción informal base",
+    "equation": "0.6",
+    "unit": "Dmnl",
+    "note": "Supuesto: parte del crecimiento poblacional que ocupa laderas y bordes sin  \t\tplanificación."
+  },
+  {
+    "name": "Reducción del crecimiento informal",
+    "equation": "0",
+    "unit": "Dmnl",
+    "note": "POLÍTICA 4 (planificación urbana). Ej.: 0.30 = 30 % menos de expansión  \t\tinformal."
+  },
+  {
+    "name": "Fracción de crecimiento informal",
+    "equation": "Fracción informal base * (1 - STEP(MIN(1, MAX(0, Reducción del crecimiento informal \t\t)), Año de inicio de políticas))",
+    "unit": "Dmnl",
+    "note": ""
+  },
+  {
+    "name": "Expansión urbana informal",
+    "equation": "Crecimiento poblacional * Fracción de crecimiento informal / Personas por vivienda",
+    "unit": "Vivienda/Year",
+    "note": "E. Relación 20."
+  },
+  {
+    "name": "Nuevas personas sin acceso",
+    "equation": "Expansión urbana informal * Personas por vivienda + (Crecimiento poblacional - Expansión urbana informal \t\t * Personas por vivienda) * Brecha relativa percibida",
+    "unit": "Persona/Year",
+    "note": "Relaciones 5 y 21."
+  },
+  {
+    "name": "Soles por MSol",
+    "equation": "1e+06",
+    "unit": "Soles/MSoles",
+    "note": "Conversión."
+  },
+  {
+    "name": "Costo por persona conectada",
+    "equation": "4500",
+    "unit": "Soles/Persona",
+    "note": "Supuesto: red, reservorio y bombeo en zonas altas."
+  },
+  {
+    "name": "Personas incorporadas al servicio",
+    "equation": "MIN(Inversión en conexiones * Soles por MSol / Costo por persona conectada, Población sin acceso \t\t / TIME STEP)",
+    "unit": "Persona/Year",
+    "note": "Relación 9."
+  },
+  {
+    "name": "Variabilidad climática",
+    "equation": "Tendencia climática * Tiempo transcurrido + Intensidad de sequía * PULSE(Año de inicio de sequía \t\t, Duración de sequía)",
+    "unit": "Dmnl",
+    "note": "X. Déficit de precipitación en puntos porcentuales respecto del régimen  \t\thistórico (mayor valor = más seco). Relación 15 negativa."
+  },
+  {
+    "name": "Tendencia climática",
+    "equation": "0.2",
+    "unit": "1/Year",
+    "note": "Supuesto: puntos porcentuales de déficit de precipitación por año."
+  },
+  {
+    "name": "Intensidad de sequía",
+    "equation": "0",
+    "unit": "Dmnl",
+    "note": "ESCENARIO CLIMÁTICO. Ej.: 20 = 20 puntos porcentuales adicionales de  \t\tdéficit de precipitación."
+  },
+  {
+    "name": "Año de inicio de sequía",
+    "equation": "2030",
+    "unit": "Year",
+    "note": ""
+  },
+  {
+    "name": "Duración de sequía",
+    "equation": "3",
+    "unit": "Year",
+    "note": ""
+  },
+  {
+    "name": "Elasticidad caudal precipitación",
+    "equation": "1.5",
+    "unit": "Dmnl",
+    "note": "Supuesto: caída porcentual del caudal por cada 1 % menos de lluvia."
+  },
+  {
+    "name": "Factor climático",
+    "equation": "MAX(0.5, 1 - Elasticidad caudal precipitación * Variabilidad climática / 100)",
+    "unit": "Dmnl",
+    "note": "Relación 15 (negativa): más déficit de precipitación, menor factor."
+  },
+  {
+    "name": "Contaminación inicial",
+    "equation": "1185",
+    "unit": "Fuente",
+    "note": "OCDE (2021): al menos 1 185 fuentes en la cuenca del Rímac."
+  },
+  {
+    "name": "Contaminación de la cuenca",
+    "equation": "INTEG(Nuevas fuentes de contaminación - Remediación, Contaminación inicial)",
+    "unit": "Fuente",
+    "note": "Q. Stock."
+  },
+  {
+    "name": "Tasa de nuevas fuentes por persona",
+    "equation": "0.0005",
+    "unit": "Fuente/Persona",
+    "note": "Supuesto: 0.5 fuentes nuevas por cada 1000 habitantes nuevos."
+  },
+  {
+    "name": "Nuevas fuentes de contaminación",
+    "equation": "Crecimiento poblacional * Tasa de nuevas fuentes por persona",
+    "unit": "Fuente/Year",
+    "note": "Relación 22."
+  },
+  {
+    "name": "Tasa de remediación base",
+    "equation": "0.015",
+    "unit": "1/Year",
+    "note": "Supuesto."
+  },
+  {
+    "name": "Incremento de la tasa de remediación",
+    "equation": "0",
+    "unit": "1/Year",
+    "note": "POLÍTICA 2 (proteger fuentes). Ej.: 0.03."
+  },
+  {
+    "name": "Remediación",
+    "equation": "Contaminación de la cuenca * (Tasa de remediación base + STEP(Incremento de la tasa de remediación \t\t, Año de inicio de políticas))",
+    "unit": "Fuente/Year",
+    "note": ""
+  },
+  {
+    "name": "Sensibilidad a la contaminación",
+    "equation": "0.1",
+    "unit": "Dmnl",
+    "note": "Pérdida relativa de disponibilidad por cada +100 % de fuentes  \t\tcontaminantes."
+  },
+  {
+    "name": "Factor de calidad",
+    "equation": "MAX(0.5, 1 - Sensibilidad a la contaminación * (Contaminación de la cuenca - Contaminación inicial \t\t) / Contaminación inicial)",
+    "unit": "Dmnl",
+    "note": "Relación 16."
+  },
+  {
+    "name": "Índice de salud de fuentes",
+    "equation": "INTEG(Recuperación de fuentes - Degradación de fuentes, 1)",
+    "unit": "Dmnl",
+    "note": "Stock (1 = estado inicial de acuíferos y cuencas)."
+  },
+  {
+    "name": "Disponibilidad hídrica",
+    "equation": "Disponibilidad hídrica potencial * Índice de salud de fuentes * Factor climático  \t\t* Factor de calidad",
+    "unit": "m3/s",
+    "note": "H. Relaciones 14, 15, 16 y 17."
+  },
+  {
+    "name": "Intensidad de extracción adicional",
+    "equation": "0.3",
+    "unit": "Dmnl",
+    "note": "Relación 18: cuánto aumenta la extracción por cada punto de brecha  \t\tpercibida."
+  },
+  {
+    "name": "Extracción total",
+    "equation": "Producción de agua * (1 + Intensidad de extracción adicional * Brecha relativa percibida \t\t)",
+    "unit": "m3/s",
+    "note": "Limitación: la extracción adicional presiona las fuentes pero no se suma  \t\ta la oferta efectiva (se asume extracción no registrada o de bajo aporte)."
+  },
+  {
+    "name": "Fracción sostenible",
+    "equation": "0.75",
+    "unit": "Dmnl",
+    "note": "Supuesto: parte de la disponibilidad que se puede extraer sin degradar las  \t\tfuentes."
+  },
+  {
+    "name": "Presión de extracción",
+    "equation": "ZIDZ(Extracción total, Fracción sostenible * Disponibilidad hídrica)",
+    "unit": "Dmnl",
+    "note": "A. Mayor que 1 = sobreexplotación."
+  },
+  {
+    "name": "Tasa de degradación",
+    "equation": "0.04",
+    "unit": "1/Year",
+    "note": "Supuesto: degradación anual por cada unidad de exceso de extracción."
+  },
+  {
+    "name": "Degradación de fuentes",
+    "equation": "Índice de salud de fuentes * Tasa de degradación * MAX(0, Presión de extracción  \t\t- 1)",
+    "unit": "1/Year",
+    "note": "Relación 17."
+  },
+  {
+    "name": "Tiempo de recuperación de fuentes",
+    "equation": "15",
+    "unit": "Year",
+    "note": "Supuesto: retardo largo de recuperación de acuíferos."
+  },
+  {
+    "name": "Recuperación de fuentes",
+    "equation": "(1 - Índice de salud de fuentes) / Tiempo de recuperación de fuentes",
+    "unit": "1/Year",
+    "note": ""
+  },
+  {
+    "name": "Cobertura de agua potable",
+    "equation": "1 - Población sin acceso / Población urbana",
+    "unit": "Dmnl",
+    "note": "Indicador de salida."
+  },
+  {
+    "name": "Año de inicio de políticas",
+    "equation": "2027",
+    "unit": "Year",
+    "note": "Año en que se activan las políticas (STEP). Con efecto nulo mientras sus  \t\tmetas valgan 0."
+  },
+  {
+    "name": "FINAL TIME",
+    "equation": "2040",
+    "unit": "Year",
+    "note": "The final time for the simulation."
+  },
+  {
+    "name": "INITIAL TIME",
+    "equation": "2024",
+    "unit": "Year",
+    "note": "The initial time for the simulation."
+  },
+  {
+    "name": "SAVEPER",
+    "equation": "TIME STEP",
+    "unit": "Year [0,?]",
+    "note": "The frequency with which output is stored."
+  },
+  {
+    "name": "TIME STEP",
+    "equation": "0.0625",
+    "unit": "Year [0,?]",
+    "note": "The time step for the simulation."
+  }
+]

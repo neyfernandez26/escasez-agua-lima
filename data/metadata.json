@@ -1,0 +1,92 @@
+{
+  "title": "Gestión de la escasez de agua potable y crecimiento de la demanda urbana: caso Lima Metropolitana",
+  "university": "Universidad Nacional Tecnológica de Lima Sur",
+  "course": "Dinámica y Simulación de Sistemas",
+  "semester": "2026-II",
+  "authors": [
+    "Jorge Jesus Ortiz Castillo",
+    "Neyer Paisig Fernandez",
+    "Luis Angel Flores Huaccharaqui",
+    "Alex David Barraza Flores"
+  ],
+  "teacher": "Herbert Junior Grados Espinoza",
+  "evidence": [
+    {
+      "path": "assets/images/image13.png",
+      "caption": "Figura 3 · Modelo de niveles y flujos implementado en Vensim"
+    },
+    {
+      "path": "assets/images/image4.png",
+      "caption": "Figura 4 · Ecuaciones y funciones de acumulación y demora"
+    },
+    {
+      "path": "assets/images/image5.png",
+      "caption": "Figura 4 · Ecuaciones y funciones de acumulación y demora"
+    },
+    {
+      "path": "assets/images/image6.png",
+      "caption": "Ecuaciones y funciones de acumulación y demora ·   "
+    },
+    {
+      "path": "assets/images/image7.png",
+      "caption": "Figura 5 · Comprobación sintáctica del modelo"
+    },
+    {
+      "path": "assets/images/image12.png",
+      "caption": "Figura 6 · Comprobación de unidades del modelo"
+    },
+    {
+      "path": "assets/images/image8.png",
+      "caption": "Figura 7 · Configuración de los parámetros temporales"
+    },
+    {
+      "path": "assets/images/image9.png",
+      "caption": "Figura 8 · Evolución de la demanda, oferta efectiva y brecha de abastecimiento"
+    },
+    {
+      "path": "assets/images/image10.png",
+      "caption": "Evolución de la demanda, oferta efectiva y brecha de abastecimiento"
+    },
+    {
+      "path": "assets/images/image11.png",
+      "caption": ""
+    },
+    {
+      "path": "assets/images/image14.png",
+      "caption": "Figura 9 · Comparación de la brecha de abastecimiento por escenario"
+    },
+    {
+      "path": "assets/images/image15.png",
+      "caption": "Figura 10 · Evolución de la población sin acceso y la cobertura de agua potable"
+    },
+    {
+      "path": "assets/images/image16.png",
+      "caption": "Evolución de la población sin acceso y la cobertura de agua potable"
+    },
+    {
+      "path": "assets/images/image17.png",
+      "caption": "Figura 11 · Evidencia del análisis de sensibilidad en Vensim"
+    },
+    {
+      "path": "assets/images/image18.png",
+      "caption": "Evidencia del análisis de sensibilidad en Vensim"
+    },
+    {
+      "path": "assets/images/image21.png",
+      "caption": "Nota. Fuente: datos exportados de Vensim, columna 2040. Las variaciones se calculan antes del redondeo; al concluir la prueba se debe restaurar TIME STEP = 0,0625. · Las diferencias relativas absolutas son inferiores al 0,02 % para los cuatro indicadores; la mayor es 0,01353 % en la brecha. Esto respalda el paso de 0,0625 años en el escenario E0, sin demostrar estabilidad para todos los escenarios ni validar empíricamente las hipótesis."
+    }
+  ],
+  "references": [
+    "América TV. (s. f.).  Cada limeño gasta 250 litros de agua al día, señaló Sedapal . https://www.americatv.com.pe/noticias/actualidad/sedapal-agua-n208748",
+    "Congreso de la República del Perú. (2023, 7 de febrero).  Sedapal advierte que en 2040 podría existir desabastecimiento de agua en Lima y Callao . Centro de Noticias del Congreso. https://comunicaciones.congreso.gob.pe/noticias/sedapal-advierte-que-en-2040-podria-existir-desabastecimiento-de-agua-en-lima-y-callao",
+    "Meadows, D. H. (2008).  Thinking in systems: A primer . Chelsea Green Publishing.",
+    "Mesa de Concertación para la Lucha contra la Pobreza de Lima Metropolitana, Colectivo de Incidencia y Acción Urbana, Ciudad Viva y MISEREOR. (2025).  Memoria del evento: Mesa de diálogo sobre justicia climática y el derecho al agua desde una perspectiva territorial integral en Lima . https://intranet.mesadeconcertacion.org.pe/storage/documentos/2025-01-17/memoria-del-evento-vf.pdf",
+    "Ministerio del Ambiente. (s. f.).  Huella hídrica de Lima Metropolitana . Sistema Nacional de Información Ambiental. https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Huella-H%C3%ADdrica-Lima-Metropolitana.pdf",
+    "Organización para la Cooperación y el Desarrollo Económicos. (2021).  Gobernanza del agua en el Perú . OECD Publishing. https://oecd.org/es/publications/gobernanza-del-agua-en-peru_f826f55f-es/full-report/component-12",
+    "Sterman, J. D. (2000).  Business dynamics: Systems thinking and modeling for a complex world . McGraw-Hill. "
+  ],
+  "missing": [
+    "Guía técnica actualizada"
+  ],
+  "source": "12 VDFX originales, MDL e informe final v3. VDFX tiene prioridad sobre cifras redondeadas del informe."
+}

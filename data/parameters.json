@@ -1,0 +1,501 @@
+{
+  "parameters": [
+    [
+      "Parámetro",
+      "Valor",
+      "Unidad",
+      "Origen"
+    ],
+    [
+      "Población inicial",
+      "10,7 millones",
+      "personas",
+      "Dato (Mesa de Concertación et al., 2025)"
+    ],
+    [
+      "Población sin acceso inicial",
+      "1,5 millones",
+      "personas",
+      "Dato (Mesa de Concertación et al., 2025)"
+    ],
+    [
+      "Fracción sin acceso de referencia",
+      "0,14",
+      "fracción",
+      "Cálculo: 1,5 ÷ 10,7"
+    ],
+    [
+      "Agua no facturada inicial",
+      "0,319",
+      "fracción",
+      "Dato, cálculo propio a partir de Mesa de Concertación et al. (2025)"
+    ],
+    [
+      "Capacidad inicial",
+      "25,45",
+      "m³/s",
+      "Aproximación: producción de 2023 (Mesa de Concertación et al., 2025)"
+    ],
+    [
+      "Disponibilidad hídrica potencial",
+      "35,2",
+      "m³/s",
+      "Dato de cuencas (OCDE, 2021); aproximación de la disponibilidad urbana"
+    ],
+    [
+      "Contaminación inicial",
+      "1 185",
+      "fuentes",
+      "Dato del Rímac (OCDE, 2021), usado como indicador"
+    ],
+    [
+      "Tasa de crecimiento poblacional",
+      "0,011",
+      "1/año",
+      "Supuesto"
+    ],
+    [
+      "Consumo base inicial",
+      "210",
+      "L/hab/día",
+      "Calibración"
+    ],
+    [
+      "Tasa de crecimiento del consumo",
+      "0,012",
+      "1/año",
+      "Calibración"
+    ],
+    [
+      "Proporción de pérdidas físicas",
+      "0,6",
+      "fracción",
+      "Supuesto"
+    ],
+    [
+      "Tarifa media",
+      "3,2",
+      "S/ por m³",
+      "Supuesto"
+    ],
+    [
+      "Fracción de ingresos reinvertida",
+      "0,30",
+      "fracción",
+      "Supuesto"
+    ],
+    [
+      "Financiamiento externo base",
+      "700",
+      "S/ millones/año",
+      "Supuesto"
+    ],
+    [
+      "Costo de capacidad",
+      "1 200",
+      "S/ millones por m³/s",
+      "Supuesto"
+    ],
+    [
+      "Tiempo de ejecución de proyectos",
+      "6",
+      "años",
+      "Supuesto"
+    ],
+    [
+      "Tiempo mínimo de ejecución",
+      "1",
+      "años",
+      "Supuesto de seguridad"
+    ],
+    [
+      "Costo por punto porcentual de pérdida",
+      "250",
+      "S/ millones",
+      "Supuesto"
+    ],
+    [
+      "Costo por persona conectada",
+      "4 500",
+      "S/",
+      "Supuesto"
+    ],
+    [
+      "Fracción informal del crecimiento",
+      "0,6",
+      "fracción",
+      "Supuesto"
+    ],
+    [
+      "Tasa de nuevas fuentes por persona",
+      "0,0005",
+      "fuentes/persona",
+      "Supuesto"
+    ],
+    [
+      "Elasticidad caudal–precipitación",
+      "1,5",
+      "adimensional",
+      "Supuesto"
+    ],
+    [
+      "Fracción captable / sostenible",
+      "0,9 / 0,75",
+      "fracción",
+      "Supuesto"
+    ]
+  ],
+  "levels": [
+    [
+      "Nivel",
+      "Flujo de entrada",
+      "Flujo de salida",
+      "Valor inicial"
+    ],
+    [
+      "Población urbana (P)",
+      "Crecimiento poblacional",
+      "—",
+      "10 700 000 personas"
+    ],
+    [
+      "Población sin acceso (N)",
+      "Nuevas personas sin acceso",
+      "Personas incorporadas al servicio",
+      "1 500 000 personas"
+    ],
+    [
+      "Capacidad de producción",
+      "Capacidad nueva",
+      "Retiro de capacidad",
+      "25,45 m³/s"
+    ],
+    [
+      "Proyectos de oferta en ejecución",
+      "Inversión en oferta",
+      "Valor de proyectos concluidos",
+      "Inversión en oferta × tiempo de ejecución"
+    ],
+    [
+      "Agua no facturada (L)",
+      "Deterioro de redes",
+      "Reducción de pérdidas",
+      "31,9 %"
+    ],
+    [
+      "Índice de salud de fuentes",
+      "Recuperación de fuentes",
+      "Degradación de fuentes",
+      "1"
+    ],
+    [
+      "Contaminación de la cuenca (Q)",
+      "Nuevas fuentes de contaminación",
+      "Remediación",
+      "1 185 fuentes"
+    ],
+    [
+      "Inversión acumulada",
+      "Inversión total",
+      "—",
+      "S/ 0"
+    ]
+  ],
+  "equations": [
+    [
+      "Variable",
+      "Ecuación",
+      "Unidad"
+    ],
+    [
+      "Demanda (D)",
+      "Población urbana × Consumo per cápita ÷ 86 400 000",
+      "m³/s"
+    ],
+    [
+      "Demanda sin restricción",
+      "Población urbana × Consumo base ÷ 86 400 000",
+      "m³/s"
+    ],
+    [
+      "Consumo per cápita (C)",
+      "Consumo base × máx(0,5; 1 − 0,5 × Brecha relativa percibida)",
+      "L/hab/día"
+    ],
+    [
+      "Producción de agua",
+      "mín(Capacidad de producción; 0,9 × Disponibilidad hídrica)",
+      "m³/s"
+    ],
+    [
+      "Oferta efectiva (S)",
+      "Producción de agua × (1 − Agua no facturada × 0,6)",
+      "m³/s"
+    ],
+    [
+      "Brecha (G)",
+      "Demanda − Oferta efectiva",
+      "m³/s"
+    ],
+    [
+      "Brecha relativa",
+      "mín(1; máx(0; G ÷ D))",
+      "fracción"
+    ],
+    [
+      "Brecha relativa percibida",
+      "Suavizado de primer orden de la brecha relativa, con 1 año",
+      "fracción"
+    ],
+    [
+      "Déficit potencial",
+      "máx(0; Demanda sin restricción − Oferta efectiva)",
+      "m³/s"
+    ],
+    [
+      "Ingresos (R)",
+      "Volumen facturado × 31,536 × Tarifa media (el factor 10⁶ m³ por hm³ se compensa con 10⁶ soles por millón)",
+      "S/ millones/año"
+    ],
+    [
+      "Presión de inversión",
+      "0,5 × (Brecha en planificación ÷ 0,15) + 0,5 × ((N ÷ P) ÷ 0,14)",
+      "adimensional"
+    ],
+    [
+      "Financiamiento externo",
+      "700 × máx(0; 1 + 0,5 × (Presión de inversión − 1))",
+      "S/ millones/año"
+    ],
+    [
+      "Inversión (I)",
+      "Ingresos × 0,30 + Financiamiento externo",
+      "S/ millones/año"
+    ],
+    [
+      "Reparto de la inversión",
+      "20 % a pérdidas, 25 % a conexiones y 55 % a oferta (las tres fracciones suman 1)",
+      "fracción"
+    ],
+    [
+      "Valor de proyectos concluidos",
+      "DELAY3(Inversión en oferta; tiempo de ejecución), con tiempo = máx(1; 6 − reducción)",
+      "S/ millones/año"
+    ],
+    [
+      "Capacidad nueva",
+      "Valor de proyectos concluidos ÷ 1 200",
+      "m³/s por año"
+    ],
+    [
+      "Reducción de pérdidas",
+      "mín(Inversión en pérdidas ÷ 250 ÷ 100; (L − 0,15) ÷ paso de tiempo)",
+      "1/año"
+    ],
+    [
+      "Deterioro de redes",
+      "mín(0,004; (1 − L) ÷ paso de tiempo)",
+      "1/año"
+    ],
+    [
+      "Expansión informal (E)",
+      "Crecimiento poblacional × 0,6 ÷ 3,7",
+      "viviendas/año"
+    ],
+    [
+      "Nuevas personas sin acceso",
+      "Expansión informal × 3,7 + (resto del crecimiento poblacional) × Brecha relativa percibida",
+      "personas/año"
+    ],
+    [
+      "Personas incorporadas al servicio",
+      "mín(Inversión en conexiones × 10⁶ ÷ 4 500; N ÷ paso de tiempo)",
+      "personas/año"
+    ],
+    [
+      "Variabilidad climática (X)",
+      "0,2 × (t − 2024), más una sequía opcional; mayor valor = más seco",
+      "puntos porcentuales"
+    ],
+    [
+      "Factor climático",
+      "máx(0,5; 1 − 1,5 × X ÷ 100)",
+      "fracción"
+    ],
+    [
+      "Factor de calidad",
+      "máx(0,5; 1 − 0,10 × (Q − 1 185) ÷ 1 185)",
+      "fracción"
+    ],
+    [
+      "Disponibilidad hídrica (H)",
+      "35,2 × Índice de salud de fuentes × Factor climático × Factor de calidad",
+      "m³/s"
+    ],
+    [
+      "Presión de extracción (A)",
+      "Producción × (1 + 0,3 × Brecha relativa percibida) ÷ (0,75 × H)",
+      "adimensional"
+    ],
+    [
+      "Degradación de fuentes",
+      "Índice de salud × 0,04 × máx(0; A − 1)",
+      "1/año"
+    ],
+    [
+      "Recuperación de fuentes",
+      "(1 − Índice de salud) ÷ 15",
+      "1/año"
+    ],
+    [
+      "Nuevas fuentes de contaminación",
+      "Crecimiento poblacional × 0,0005",
+      "fuentes/año"
+    ],
+    [
+      "Remediación",
+      "Contaminación de la cuenca × 0,015",
+      "fuentes/año"
+    ]
+  ],
+  "relations": [
+    [
+      "N.º",
+      "Relación (causa → efecto)",
+      "Pol.",
+      "Fundamento"
+    ],
+    [
+      "1",
+      "Población urbana → Demanda",
+      "+",
+      "A más habitantes, mayor volumen total requerido."
+    ],
+    [
+      "2",
+      "Consumo per cápita → Demanda",
+      "+",
+      "La demanda es el producto de la población por el consumo individual."
+    ],
+    [
+      "3",
+      "Demanda → Brecha",
+      "+",
+      "Si la demanda crece con la oferta constante, la diferencia se amplía."
+    ],
+    [
+      "4",
+      "Oferta efectiva → Brecha",
+      "−",
+      "Una mayor oferta reduce la diferencia por cubrir."
+    ],
+    [
+      "5",
+      "Brecha → Población sin acceso",
+      "+",
+      "Cuando la oferta no alcanza, los últimos hogares en conectarse (laderas y bordes) quedan sin servicio (hipótesis de trabajo)."
+    ],
+    [
+      "6",
+      "Brecha → Inversión (con demora)",
+      "+",
+      "Una brecha mayor aumenta la presión técnica y social por ejecutar proyectos."
+    ],
+    [
+      "7",
+      "Población sin acceso → Inversión",
+      "+",
+      "La demanda social de conexión impulsa obras, como las del Programa Agua Segura para Lima y Callao (Congreso de la República del Perú, 2023)."
+    ],
+    [
+      "8",
+      "Inversión → Oferta efectiva (con demora)",
+      "+",
+      "Nuevas plantas, fuentes y reservorios aumentan el agua disponible; SEDAPAL plantea, por ejemplo, una planta de 10 m³/s (Congreso de la República del Perú, 2023)."
+    ],
+    [
+      "9",
+      "Inversión → Población sin acceso",
+      "−",
+      "La ampliación de redes y conexiones incorpora hogares al servicio."
+    ],
+    [
+      "10",
+      "Inversión → Pérdidas de agua",
+      "−",
+      "La renovación de tuberías, algunas de asbesto y con filtraciones, reduce las fugas (Mesa de Concertación et al., 2025)."
+    ],
+    [
+      "11",
+      "Pérdidas de agua → Oferta efectiva",
+      "−",
+      "Parte del agua producida se pierde antes de llegar al usuario."
+    ],
+    [
+      "12",
+      "Pérdidas de agua → Ingresos",
+      "−",
+      "El agua no facturada no genera ingresos."
+    ],
+    [
+      "13",
+      "Ingresos → Inversión",
+      "+",
+      "Los ingresos propios financian parte de las obras; una tarifa baja limita ese financiamiento (Mesa de Concertación et al., 2025)."
+    ],
+    [
+      "14",
+      "Disponibilidad hídrica → Oferta efectiva",
+      "+",
+      "Más caudal en las fuentes permite captar y tratar más agua, sobre todo en estiaje."
+    ],
+    [
+      "15",
+      "Variabilidad climática → Disponibilidad hídrica",
+      "−",
+      "Menores precipitaciones reducen los caudales y el agua almacenada; el cambio climático agrava la situación (Mesa de Concertación et al., 2025)."
+    ],
+    [
+      "16",
+      "Contaminación de la cuenca → Disponibilidad hídrica",
+      "−",
+      "La contaminación reduce la porción del agua que puede tratarse en condiciones adecuadas (OCDE, 2021)."
+    ],
+    [
+      "17",
+      "Presión de extracción → Disponibilidad hídrica",
+      "−",
+      "Extraer por encima de lo sostenible agota acuíferos y caudales; el Plan Maestro fija caudales máximos por acuífero (OCDE, 2021)."
+    ],
+    [
+      "18",
+      "Brecha → Presión de extracción",
+      "+",
+      "Ante el déficit se tiende a extraer más de pozos y fuentes disponibles (hipótesis de trabajo)."
+    ],
+    [
+      "19",
+      "Brecha → Consumo per cápita",
+      "−",
+      "Las restricciones de continuidad y las campañas de uso racional reducen el consumo efectivo."
+    ],
+    [
+      "20",
+      "Población urbana → Expansión urbana informal",
+      "+",
+      "El crecimiento poblacional presiona la ocupación de laderas y áreas de borde (Mesa de Concertación et al., 2025)."
+    ],
+    [
+      "21",
+      "Expansión urbana informal → Población sin acceso",
+      "+",
+      "Los asentamientos fuera de planificación permanecen años sin red (Mesa de Concertación et al., 2025)."
+    ],
+    [
+      "22",
+      "Población urbana → Contaminación de la cuenca",
+      "+",
+      "Más habitantes generan más vertimientos y residuos hacia el Rímac (OCDE, 2021)."
+    ]
+  ]
+}

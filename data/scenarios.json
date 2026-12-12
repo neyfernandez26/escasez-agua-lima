@@ -1,0 +1,191 @@
+[
+  {
+    "id": "E0",
+    "name": "Escenario base",
+    "parameter": "Todos los parámetros de política en cero",
+    "gap": [
+      5.138039966746408,
+      6.620081838159564,
+      9.378651738722294
+    ],
+    "population": 1712731.278537631,
+    "coverage": 86.57556905212243,
+    "color": "#0284c7",
+    "interpretation": "Referencia sin intervención.",
+    "precision": "Float64 del VDFX original",
+    "run": "E0_Base",
+    "reportedGap": [
+      5.14,
+      6.62,
+      9.37865
+    ]
+  },
+  {
+    "id": "E1",
+    "name": "Reducción de pérdidas",
+    "parameter": "Incremento de la fracción de inversión a pérdidas: 0,15",
+    "gap": [
+      4.894321443816995,
+      6.1815826851960125,
+      8.748223479248967
+    ],
+    "population": 1688406.3400514587,
+    "coverage": 86.76622853333294,
+    "color": "#8b5cf6",
+    "interpretation": "Disminuye las pérdidas y mejora la recaudación.",
+    "precision": "Float64 del VDFX original",
+    "run": "E1_Perdidas",
+    "reportedGap": [
+      4.89,
+      6.18,
+      8.74822
+    ]
+  },
+  {
+    "id": "E2",
+    "name": "Remediación de fuentes",
+    "parameter": "Incremento de la tasa de remediación: 0,03 por año",
+    "gap": [
+      5.138039966746408,
+      6.620081838159564,
+      8.645335535328527
+    ],
+    "population": 1708705.5347195913,
+    "coverage": 86.60712293367777,
+    "color": "#14b8a6",
+    "interpretation": "Protege el recurso y reduce el deterioro de las fuentes.",
+    "precision": "Float64 del VDFX original",
+    "run": "E2_Remediacion",
+    "reportedGap": [
+      5.14,
+      6.62,
+      8.64534
+    ]
+  },
+  {
+    "id": "E3",
+    "name": "Gestión del consumo",
+    "parameter": "Reducción del consumo base: 10 %",
+    "gap": [
+      3.2512495843327756,
+      4.595149715114633,
+      7.021307502527481
+    ],
+    "population": 1719055.1568037649,
+    "coverage": 86.52600233481522,
+    "color": "#e9a23b",
+    "interpretation": "Reduce la brecha, pero el acceso depende también de las conexiones.",
+    "precision": "Float64 del VDFX original",
+    "run": "E3_Consumo",
+    "reportedGap": [
+      3.25,
+      4.6,
+      7.02131
+    ]
+  },
+  {
+    "id": "E4",
+    "name": "Planificación urbana",
+    "parameter": "Reducción del crecimiento informal: 30 %",
+    "gap": [
+      5.1389692827786035,
+      6.628744031316369,
+      9.391219753081508
+    ],
+    "population": 1479750.6267121155,
+    "coverage": 88.4016772757625,
+    "color": "#a78bfa",
+    "interpretation": "Mejora el acceso; su efecto sobre la brecha es limitado.",
+    "precision": "Float64 del VDFX original",
+    "run": "E4_Informal",
+    "reportedGap": [
+      5.14,
+      6.63,
+      9.39
+    ]
+  },
+  {
+    "id": "E5",
+    "name": "Reducción de demoras",
+    "parameter": "Reducción del tiempo de ejecución: 2 años",
+    "gap": [
+      4.722170650114595,
+      6.279608593467849,
+      9.469934140812764
+    ],
+    "population": 1707611.8161050333,
+    "coverage": 86.61569552775691,
+    "color": "#64748b",
+    "interpretation": "Mejora al inicio, pero la disponibilidad hídrica limita la producción a largo plazo.",
+    "precision": "Float64 del VDFX original",
+    "run": "E5_Ejecucion",
+    "reportedGap": [
+      4.72,
+      6.28,
+      9.46993
+    ]
+  },
+  {
+    "id": "E6",
+    "name": "Sequía",
+    "parameter": "Intensidad de sequía: 20 puntos porcentuales adicionales de déficit",
+    "gap": [
+      9.768016279434253,
+      6.512976606618448,
+      9.553948352718404
+    ],
+    "population": 1732189.135445788,
+    "coverage": 86.42305787904438,
+    "color": "#f16d60",
+    "interpretation": "La brecha aumenta durante la sequía de 2030–2033.",
+    "precision": "Float64 del VDFX original",
+    "run": "E6_Sequia",
+    "reportedGap": [
+      9.77,
+      6.51,
+      9.55395
+    ]
+  },
+  {
+    "id": "E7",
+    "name": "Políticas combinadas",
+    "parameter": "E1 a E5 al mismo tiempo (propuesta adicional)",
+    "gap": [
+      2.6060966687980667,
+      3.7245900954610995,
+      5.621246087798859
+    ],
+    "population": 1426826.759430455,
+    "coverage": 88.81649588199704,
+    "color": "#16a98b",
+    "interpretation": "Es la combinación más favorable ensayada; persiste un déficit.",
+    "precision": "Float64 del VDFX original",
+    "run": "E7_Combinado",
+    "reportedGap": [
+      2.61,
+      3.72,
+      5.62125
+    ]
+  },
+  {
+    "id": "E8",
+    "name": "Población alternativa",
+    "parameter": "Población sin acceso inicial: 920 200; fracción de referencia: 0,086",
+    "gap": [
+      5.136918299959998,
+      6.613644826186292,
+      9.371386208533849
+    ],
+    "population": 1127646.9692184036,
+    "coverage": 91.16147462152902,
+    "color": "#d46a9b",
+    "interpretation": "Cambia el acceso inicial; no representa una política.",
+    "precision": "Float64 del VDFX original",
+    "run": "E8_BaseAlt",
+    "reportedGap": [
+      5.14,
+      6.61,
+      9.37139
+    ]
+  }
+]

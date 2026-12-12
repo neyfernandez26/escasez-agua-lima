@@ -1,0 +1,207 @@
+[
+  {
+    "symbol": "P",
+    "name": "Población urbana",
+    "definition": " Número de habitantes de Lima Metropolitana y el Callao atendidos o por atender por SEDAPAL. Unidad: Habitantes (≈ 10,7 millones).",
+    "category": "Población",
+    "type": "Nivel",
+    "unit": "Persona",
+    "equation": "INTEG(Crecimiento poblacional, Población inicial)",
+    "relations": [
+      "Población urbana → Demanda (+)",
+      "Brecha → Población sin acceso (+)",
+      "Población sin acceso → Inversión (+)",
+      "Inversión → Población sin acceso (−)",
+      "Población urbana → Expansión urbana informal (+)",
+      "Expansión urbana informal → Población sin acceso (+)",
+      "Población urbana → Contaminación de la cuenca (+)"
+    ]
+  },
+  {
+    "symbol": "C",
+    "name": "Consumo per cápita",
+    "definition": " Volumen medio de agua potable consumido por habitante conectado y por día. Unidad: L/hab/día (≈ 250, según América TV, s. f.).",
+    "category": "Demanda",
+    "type": "Auxiliar / indicador",
+    "unit": "L/Persona/Day",
+    "equation": "Consumo base * Efecto de restricción",
+    "relations": [
+      "Consumo per cápita → Demanda (+)",
+      "Brecha → Consumo per cápita (−)"
+    ]
+  },
+  {
+    "symbol": "D",
+    "name": "Demanda de agua potable",
+    "definition": " Volumen total requerido por la población; resulta de multiplicar la población por el consumo per cápita. Unidad: m³/s (proyección: + 11,4 al 2040).",
+    "category": "Demanda",
+    "type": "Auxiliar / indicador",
+    "unit": "m3/s",
+    "equation": "Población urbana * Consumo per cápita / Litros por día por caudal unitario",
+    "relations": [
+      "Población urbana → Demanda (+)",
+      "Consumo per cápita → Demanda (+)",
+      "Demanda → Brecha (+)"
+    ]
+  },
+  {
+    "symbol": "S",
+    "name": "Oferta efectiva de agua potable",
+    "definition": " Volumen de agua potable producido que llega a los usuarios, luego de descontar las pérdidas físicas. Unidad: m³/s o hm³/año (producción 2023: 802,6 hm³).",
+    "category": "Oferta",
+    "type": "Auxiliar / indicador",
+    "unit": "",
+    "equation": "Ver ecuaciones y MDL",
+    "relations": [
+      "Oferta efectiva → Brecha (−)",
+      "Inversión → Oferta efectiva (con demora) (+)",
+      "Pérdidas de agua → Oferta efectiva (−)",
+      "Disponibilidad hídrica → Oferta efectiva (+)"
+    ]
+  },
+  {
+    "symbol": "G",
+    "name": "Brecha de abastecimiento",
+    "definition": " Diferencia entre la demanda y la oferta efectiva (D − S). Unidad: m³/s.",
+    "category": "Oferta",
+    "type": "Auxiliar / indicador",
+    "unit": "m3/s",
+    "equation": "Demanda de agua potable - Oferta efectiva",
+    "relations": [
+      "Demanda → Brecha (+)",
+      "Oferta efectiva → Brecha (−)",
+      "Brecha → Población sin acceso (+)",
+      "Brecha → Inversión (con demora) (+)",
+      "Brecha → Presión de extracción (+)",
+      "Brecha → Consumo per cápita (−)"
+    ]
+  },
+  {
+    "symbol": "N",
+    "name": "Población sin acceso a la red",
+    "definition": " Personas sin conexión domiciliaria que se abastecen por cisternas u otras fuentes. Unidad: Personas (≈ 1,5 millones).",
+    "category": "Población",
+    "type": "Nivel",
+    "unit": "",
+    "equation": "Ver ecuaciones y MDL",
+    "relations": [
+      "Población urbana → Demanda (+)",
+      "Brecha → Población sin acceso (+)",
+      "Población sin acceso → Inversión (+)",
+      "Inversión → Población sin acceso (−)",
+      "Población urbana → Expansión urbana informal (+)",
+      "Expansión urbana informal → Población sin acceso (+)",
+      "Población urbana → Contaminación de la cuenca (+)"
+    ]
+  },
+  {
+    "symbol": "I",
+    "name": "Inversión en infraestructura y fuentes",
+    "definition": " Monto ejecutado en plantas, reservorios, redes, nuevas fuentes y conexiones. Unidad: S/ millones por año (requerimiento: 23 257,5 al 2030).",
+    "category": "Financiamiento",
+    "type": "Auxiliar / indicador",
+    "unit": "",
+    "equation": "Ver ecuaciones y MDL",
+    "relations": [
+      "Brecha → Inversión (con demora) (+)",
+      "Población sin acceso → Inversión (+)",
+      "Inversión → Oferta efectiva (con demora) (+)",
+      "Inversión → Población sin acceso (−)",
+      "Inversión → Pérdidas de agua (−)",
+      "Ingresos → Inversión (+)"
+    ]
+  },
+  {
+    "symbol": "L",
+    "name": "Agua no facturada",
+    "definition": " Porcentaje del volumen producido que no se factura, por pérdidas físicas y comerciales. Unidad: % del volumen producido (31,9 % en 2023).",
+    "category": "Oferta",
+    "type": "Nivel",
+    "unit": "Dmnl",
+    "equation": "INTEG(Deterioro de redes - Reducción de pérdidas, Agua no facturada inicial)",
+    "relations": [
+      "Inversión → Pérdidas de agua (−)",
+      "Pérdidas de agua → Oferta efectiva (−)",
+      "Pérdidas de agua → Ingresos (−)"
+    ]
+  },
+  {
+    "symbol": "R",
+    "name": "Ingresos de la empresa prestadora",
+    "definition": " Recursos anuales recaudados por la venta del servicio, que financian la operación y la inversión. Unidad: S/ millones por año.",
+    "category": "Financiamiento",
+    "type": "Auxiliar / indicador",
+    "unit": "",
+    "equation": "Ver ecuaciones y MDL",
+    "relations": [
+      "Pérdidas de agua → Ingresos (−)",
+      "Ingresos → Inversión (+)"
+    ]
+  },
+  {
+    "symbol": "H",
+    "name": "Disponibilidad hídrica",
+    "definition": " Caudal de las fuentes que puede captarse y tratarse de forma sostenible, en especial durante el estiaje. Unidad: m³/s (Rímac en estiaje: ≈ 10).",
+    "category": "Medio ambiente",
+    "type": "Auxiliar / indicador",
+    "unit": "m3/s",
+    "equation": "Disponibilidad hídrica potencial * Índice de salud de fuentes * Factor climático  \t\t* Factor de calidad",
+    "relations": [
+      "Disponibilidad hídrica → Oferta efectiva (+)",
+      "Variabilidad climática → Disponibilidad hídrica (−)",
+      "Contaminación de la cuenca → Disponibilidad hídrica (−)",
+      "Presión de extracción → Disponibilidad hídrica (−)"
+    ]
+  },
+  {
+    "symbol": "X",
+    "name": "Variabilidad climática",
+    "definition": " Déficit de las precipitaciones y de los caudales respecto del régimen histórico; un valor mayor significa un clima más seco. Unidad: puntos porcentuales de déficit de precipitación.",
+    "category": "Medio ambiente",
+    "type": "Auxiliar / indicador",
+    "unit": "Dmnl",
+    "equation": "Tendencia climática * Tiempo transcurrido + Intensidad de sequía * PULSE(Año de inicio de sequía \t\t, Duración de sequía)",
+    "relations": [
+      "Variabilidad climática → Disponibilidad hídrica (−)"
+    ]
+  },
+  {
+    "symbol": "Q",
+    "name": "Contaminación de la cuenca",
+    "definition": " Presión de contaminación sobre las fuentes, medida por puntos de vertimiento o parámetros de calidad. Unidad: Número de fuentes (≥ 1 185 en el Rímac).",
+    "category": "Medio ambiente",
+    "type": "Nivel",
+    "unit": "Fuente",
+    "equation": "INTEG(Nuevas fuentes de contaminación - Remediación, Contaminación inicial)",
+    "relations": [
+      "Contaminación de la cuenca → Disponibilidad hídrica (−)",
+      "Población urbana → Contaminación de la cuenca (+)"
+    ]
+  },
+  {
+    "symbol": "A",
+    "name": "Presión de extracción",
+    "definition": " Relación entre el caudal extraído de ríos y acuíferos y el caudal sostenible de extracción. Unidad: Razón adimensional.",
+    "category": "Medio ambiente",
+    "type": "Auxiliar / indicador",
+    "unit": "Dmnl",
+    "equation": "ZIDZ(Extracción total, Fracción sostenible * Disponibilidad hídrica)",
+    "relations": [
+      "Presión de extracción → Disponibilidad hídrica (−)",
+      "Brecha → Presión de extracción (+)"
+    ]
+  },
+  {
+    "symbol": "E",
+    "name": "Expansión urbana informal",
+    "definition": " Superficie o número de viviendas que se ocupan sin planificación en laderas y áreas de borde. Unidad: Hectáreas o viviendas por año.",
+    "category": "Población",
+    "type": "Auxiliar / indicador",
+    "unit": "Vivienda/Year",
+    "equation": "Crecimiento poblacional * Fracción de crecimiento informal / Personas por vivienda",
+    "relations": [
+      "Población urbana → Expansión urbana informal (+)",
+      "Expansión urbana informal → Población sin acceso (+)"
+    ]
+  }
+]

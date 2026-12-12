@@ -1,0 +1,60 @@
+[
+  {
+    "path": "documents/informe-final.pdf",
+    "name": "Informe final de investigación",
+    "description": "Documento completo con tablas, imágenes y referencias.",
+    "format": "PDF",
+    "icon": "file-text",
+    "bytes": 3234878,
+    "pages": 36
+  },
+  {
+    "path": "documents/informe-final.docx",
+    "name": "Informe editable",
+    "description": "Archivo Word original proporcionado para el proyecto.",
+    "format": "Word",
+    "icon": "file-text",
+    "bytes": 5805982
+  },
+  {
+    "path": "documents/Escasez_Agua_Lima.mdl",
+    "name": "Modelo de Vensim",
+    "description": "Modelo original: ecuaciones, parámetros y diagrama.",
+    "format": "MDL",
+    "icon": "network",
+    "bytes": 36852
+  },
+  {
+    "path": "documents/diagrama-forrester.pdf",
+    "name": "Diagrama de Forrester",
+    "description": "Diagrama original de niveles y flujos en PDF.",
+    "format": "PDF",
+    "icon": "workflow",
+    "bytes": 122060,
+    "pages": 1
+  },
+  {
+    "path": "datasets/resultados.csv",
+    "name": "Resultados de escenarios",
+    "description": "Resumen de 2040 con precisión completa de los VDFX.",
+    "format": "CSV",
+    "icon": "table-2",
+    "bytes": 788
+  },
+  {
+    "path": "data/timeseries.json",
+    "name": "Datos del escenario base",
+    "description": "Series completas de las doce corridas y procedencia de cada archivo.",
+    "format": "JSON",
+    "icon": "database",
+    "bytes": 1919490
+  },
+  {
+    "path": "data/sensitivity.json",
+    "name": "Análisis de sensibilidad",
+    "description": "38 parámetros; se distingue Vensim de Python.",
+    "format": "JSON",
+    "icon": "sliders-horizontal",
+    "bytes": 9655
+  }
+]

@@ -1,0 +1,534 @@
+[
+  {
+    "parameter": "Consumo base inicial (210,0)",
+    "gap": [
+      4.571982724826562,
+      9.378651738722294,
+      13.956033899342597
+    ],
+    "population": [
+      1735760.493469354,
+      1712731.278537631,
+      1696709.9264086175
+    ],
+    "source": "Vensim · VDFX originales, precisión completa"
+  },
+  {
+    "parameter": "Disponibilidad hídrica potencial (35,2)",
+    "gap": [
+      12.42,
+      9.37865,
+      8.26
+    ],
+    "population": [
+      1785461,
+      1712731,
+      1708302
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción captable (0,9) *",
+    "gap": [
+      11.34,
+      9.37865,
+      8.26
+    ],
+    "population": [
+      1761407,
+      1712731,
+      1708302
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción sostenible (0,75)",
+    "gap": [
+      11.07,
+      9.37865,
+      8.26
+    ],
+    "population": [
+      1735506,
+      1712731,
+      1708302
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de crecimiento poblacional (0,011)",
+    "gap": [
+      8.27,
+      9.37865,
+      10.5
+    ],
+    "population": [
+      1423906,
+      1712731,
+      2016981
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de crecimiento del consumo (0,012)",
+    "gap": [
+      8.49,
+      9.37865,
+      10.3
+    ],
+    "population": [
+      1713567,
+      1712731,
+      1711903
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Sensibilidad del consumo a la brecha (0,5)",
+    "gap": [
+      10.18,
+      9.37865,
+      8.68
+    ],
+    "population": [
+      1710948,
+      1712731,
+      1714370
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tiempo de ejecución base (6,0)",
+    "gap": [
+      9.38,
+      9.37865,
+      9.38
+    ],
+    "population": [
+      1712602,
+      1712731,
+      1712828
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Proporción de pérdidas físicas (0,6)",
+    "gap": [
+      8.97,
+      9.37865,
+      9.77
+    ],
+    "population": [
+      1716841,
+      1712731,
+      1708616
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Brecha relativa inicial (0,1466)",
+    "gap": [
+      9.37,
+      9.37865,
+      9.39
+    ],
+    "population": [
+      1715800,
+      1712731,
+      1709700
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tiempo de percepción (1,0)",
+    "gap": [
+      9.34,
+      9.37865,
+      9.42
+    ],
+    "population": [
+      1713945,
+      1712731,
+      1711562
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tiempo de planificación (2,0)",
+    "gap": [
+      9.38,
+      9.37865,
+      9.38
+    ],
+    "population": [
+      1710301,
+      1712731,
+      1714978
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Costo de capacidad (1200,0)",
+    "gap": [
+      9.49,
+      9.37865,
+      9.17
+    ],
+    "population": [
+      1706453,
+      1712731,
+      1721178
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de depreciación de capacidad (0,015)",
+    "gap": [
+      9.45,
+      9.37865,
+      9.24
+    ],
+    "population": [
+      1708674,
+      1712731,
+      1719195
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tiempo mínimo de ejecución (1,0)",
+    "gap": [
+      9.38,
+      9.37865,
+      9.38
+    ],
+    "population": [
+      1712731,
+      1712731,
+      1712731
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tarifa media (3,2)",
+    "gap": [
+      9.46,
+      9.37865,
+      9.28
+    ],
+    "population": [
+      1819767,
+      1712731,
+      1602746
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción de ingresos reinvertida (0,3)",
+    "gap": [
+      9.46,
+      9.37865,
+      9.28
+    ],
+    "population": [
+      1819767,
+      1712731,
+      1602746
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Financiamiento externo base (700,0)",
+    "gap": [
+      9.47,
+      9.37865,
+      9.26
+    ],
+    "population": [
+      1853644,
+      1712731,
+      1579411
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Sensibilidad del financiamiento (0,5)",
+    "gap": [
+      9.39,
+      9.37865,
+      9.37
+    ],
+    "population": [
+      1720599,
+      1712731,
+      1704977
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Brecha de referencia (0,15)",
+    "gap": [
+      9.33,
+      9.37865,
+      9.41
+    ],
+    "population": [
+      1662463,
+      1712731,
+      1747125
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción sin acceso de referencia (0,14)",
+    "gap": [
+      9.35,
+      9.37865,
+      9.4
+    ],
+    "population": [
+      1673923,
+      1712731,
+      1739189
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Peso de la brecha en la presión (0,5)",
+    "gap": [
+      9.39,
+      9.37865,
+      9.37
+    ],
+    "population": [
+      1722077,
+      1712731,
+      1703336
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción base a pérdidas (0,2)",
+    "gap": [
+      9.77,
+      9.37865,
+      8.97
+    ],
+    "population": [
+      1722003,
+      1712731,
+      1704207
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción de inversión a conexiones (0,25)",
+    "gap": [
+      9.41,
+      9.37865,
+      9.32
+    ],
+    "population": [
+      1938407,
+      1712731,
+      1491992
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de deterioro de redes (0,004)",
+    "gap": [
+      9.25,
+      9.37865,
+      9.51
+    ],
+    "population": [
+      1708268,
+      1712731,
+      1717193
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Costo por punto porcentual de pérdida (250,0)",
+    "gap": [
+      8.94,
+      9.37865,
+      9.67
+    ],
+    "population": [
+      1698192,
+      1712731,
+      1722336
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Pérdida mínima (0,15)",
+    "gap": [
+      9.38,
+      9.37865,
+      9.38
+    ],
+    "population": [
+      1712731,
+      1712731,
+      1712731
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Personas por vivienda (3,7)",
+    "gap": [
+      9.38,
+      9.37865,
+      9.38
+    ],
+    "population": [
+      1712731,
+      1712731,
+      1712731
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Fracción informal base (0,6)",
+    "gap": [
+      9.39,
+      9.37865,
+      9.37
+    ],
+    "population": [
+      1524105,
+      1712731,
+      1901461
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Costo por persona conectada (4500,0)",
+    "gap": [
+      9.4,
+      9.37865,
+      9.37
+    ],
+    "population": [
+      1432677,
+      1712731,
+      1902951
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tendencia climática (0,2)",
+    "gap": [
+      9.21,
+      9.37865,
+      9.54
+    ],
+    "population": [
+      1711433,
+      1712731,
+      1714172
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Elasticidad caudal precipitación (1,5)",
+    "gap": [
+      9.21,
+      9.37865,
+      9.54
+    ],
+    "population": [
+      1711433,
+      1712731,
+      1714172
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de nuevas fuentes por persona (0,0005)",
+    "gap": [
+      9.1,
+      9.37865,
+      9.65
+    ],
+    "population": [
+      1710698,
+      1712731,
+      1715144
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de remediación base (0,015)",
+    "gap": [
+      9.48,
+      9.37865,
+      9.28
+    ],
+    "population": [
+      1713546,
+      1712731,
+      1711990
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Sensibilidad a la contaminación (0,1)",
+    "gap": [
+      9.18,
+      9.37865,
+      9.57
+    ],
+    "population": [
+      1711221,
+      1712731,
+      1714436
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Intensidad de extracción adicional (0,3)",
+    "gap": [
+      9.29,
+      9.37865,
+      9.47
+    ],
+    "population": [
+      1712015,
+      1712731,
+      1713490
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tasa de degradación (0,04)",
+    "gap": [
+      9.15,
+      9.37865,
+      9.61
+    ],
+    "population": [
+      1711096,
+      1712731,
+      1714647
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  },
+  {
+    "parameter": "Tiempo de recuperación de fuentes (15,0)",
+    "gap": [
+      9.3,
+      9.37865,
+      9.44
+    ],
+    "population": [
+      1712192,
+      1712731,
+      1713137
+    ],
+    "source": "Python, reproducción reportada en tabla 8"
+  }
+]

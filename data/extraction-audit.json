@@ -1,0 +1,134 @@
+[
+  {
+    "file": "E0_Base.vdfx",
+    "sha256": "4db4e6ff4dc76a711ea8cd41e355cc99b3438b9fd548a19b1da150df0c9f5ba9",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 9.378651738722294,
+    "finalDemand": 32.44527363693944,
+    "finalSupply": 23.066621898217146,
+    "population": 1712731.278537631,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E0_Validacion.vdfx",
+    "sha256": "ded74e22ac940ee28087af06317b2fe59389bb859807837844b109a438f8e68e",
+    "points": 513,
+    "step": 0.03125,
+    "finalGap": 9.379920511561643,
+    "finalDemand": 32.44538366369129,
+    "finalSupply": 23.065463152129645,
+    "population": 1712879.6926441418,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E1_Perdidas.vdfx",
+    "sha256": "a80a974a7fff70fe6ec9a143213d97532fb066b521cef47c4e890956ed02c561",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 8.748223479248967,
+    "finalDemand": 32.928129990390175,
+    "finalSupply": 24.17990651114121,
+    "population": 1688406.3400514587,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E2_Remediacion.vdfx",
+    "sha256": "677240c7dc5c56b2472c779cce2131b46b4100bdca6638dc37a993f29714970d",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 8.645335535328527,
+    "finalDemand": 32.88094049193797,
+    "finalSupply": 24.235604956609443,
+    "population": 1708705.5347195913,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E3_Consumo.vdfx",
+    "sha256": "ce8823572a83d92a17f41b132c95779448eb8f5a4433645423f4eb91384093ec",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 7.021307502527481,
+    "finalDemand": 30.170100220228562,
+    "finalSupply": 23.14879271770108,
+    "population": 1719055.1568037649,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E4_Informal.vdfx",
+    "sha256": "e4f0bff397a667bcac064540c47179308839120b1700a72bc6fc7c8a63c39109",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 9.391219753081508,
+    "finalDemand": 32.437749243868645,
+    "finalSupply": 23.046529490787137,
+    "population": 1479750.6267121155,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E5_Ejecucion.vdfx",
+    "sha256": "7020d299b19246167364386aeeb576bbc3170c50fbdf6b6d01e61f7484e49620",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 9.469934140812764,
+    "finalDemand": 32.377067493170976,
+    "finalSupply": 22.907133352358212,
+    "population": 1707611.8161050333,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E6_Sequia.vdfx",
+    "sha256": "4bbfe5fd50cc597892204b63717c571f62e6c9eced7a82fb481c6a91c1da7138",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 9.553948352718404,
+    "finalDemand": 32.31007688698687,
+    "finalSupply": 22.756128534268466,
+    "population": 1732189.135445788,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E7_Combinado.vdfx",
+    "sha256": "dc66f495ba173299257cbff4de8491d766e7976ff0c9c839a77b43da2bbd0e43",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 5.621246087798859,
+    "finalDemand": 30.954789768956175,
+    "finalSupply": 25.333543681157316,
+    "population": 1426826.759430455,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "E8_BaseAlt.vdfx",
+    "sha256": "3737aba987e6fb2c549c4c9682ce6f64863da4d811288f4a9dbbcbbab9f6139f",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 9.371386208533849,
+    "finalDemand": 32.449701168570414,
+    "finalSupply": 23.078314960036565,
+    "population": 1127646.9692184036,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "Sens_Consumo_Mas20.vdfx",
+    "sha256": "4539065c7f87b02ecadc9c319b8e47b8a879a3121309bbaa78d0e79d00257f0b",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 13.956033899342597,
+    "finalDemand": 36.88025358322685,
+    "finalSupply": 22.924219683884257,
+    "population": 1696709.9264086175,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  },
+  {
+    "file": "Sens_Consumo_Menos20.vdfx",
+    "sha256": "e05481eb9c288656e82eac9bb81c54e8e97c9f901c30160760be7292a1038a4e",
+    "points": 257,
+    "step": 0.0625,
+    "finalGap": 4.571982724826562,
+    "finalDemand": 27.855419616526106,
+    "finalSupply": 23.283436891699544,
+    "population": 1735760.493469354,
+    "checks": "Eje temporal, máscara, valores finitos, D−S=G, cobertura=1−N/P, oferta=producción×(1−pérdidas×0.6), disponibilidad, producción y acumulación Euler de inversión"
+  }
+]

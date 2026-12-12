@@ -1,0 +1,15 @@
+﻿export const $=(q,root=document)=>root.querySelector(q);
+export const $$=(q,root=document)=>[...root.querySelectorAll(q)];
+export const fmt=(v,d=2)=>v==null?'Sin dato':new Intl.NumberFormat('es-PE',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v).replace(/,/g,'\u2009').replace('.',',');
+export const icon=name=>`<i data-lucide="${name}" aria-hidden="true"></i>`;
+export const icons=()=>window.lucide?.createIcons();
+export const option=(v,t,sel=false)=>`<option value="${v}" ${sel?'selected':''}>${t}</option>`;
+export const notice=t=>`<div class="notice">${icon('info')}<p>${t}</p></div>`;
+export const pageHead=(n,eyebrow,title,desc)=>`<div class="page-head"><div><div class="eyebrow"><span class="dot"></span>${eyebrow}</div><h1>${title}</h1><p>${desc}</p></div><span class="page-number">${n}</span></div>`;
+export const table=(rows,id='')=>`<div class="table-scroll"><table ${id?`id="${id}"`:''}><thead><tr>${rows[0].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+export const chartCard=(id,title,subtitle='',wide=false)=>`<article class="card fullscreen-card ${wide?'wide':''}"><div class="card-head"><div><h3>${title}</h3><p>${subtitle}</p></div><div class="card-actions"><button class="icon-button" data-csv="${id}" aria-label="Descargar datos de ${title}" title="Descargar CSV">${icon('download')}</button><button class="icon-button" data-fullscreen aria-label="Ampliar ${title}" title="Pantalla completa">${icon('maximize-2')}</button></div></div><div class="chart-wrap"><canvas id="${id}" role="img" aria-label="${title}. Los datos se pueden descargar en CSV."></canvas></div><div class="chart-foot"><span>Fuente: Vensim · VDFX originales</span><span>Resolución de simulación: 0,0625 años</span></div></article>`;
+export const kpi=(label,value,unit='',tag='',extra='',i='droplet',feature=false)=>`<article class="kpi ${feature?'feature':''}"><div class="kpi-top">${icon(i)}${label}</div><strong>${value}<small>${unit}</small></strong><span class="tag ${feature?'green':''}">${tag}</span>${extra?`<p>${extra}</p>`:''}</article>`;
+export function download(text,name,type='text/csv;charset=utf-8'){const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+export async function full(el){try{if(document.fullscreenElement)await document.exitFullscreen();else await el.requestFullscreen()}catch{el.classList.toggle('expanded')}}
+export function bindCommon(){icons();$$('[data-fullscreen]').forEach(b=>b.onclick=()=>full(b.closest('.fullscreen-card,.viewer')));$$('[data-image]').forEach(b=>b.onclick=()=>{const d=$('#image-dialog');$('img',d).src=b.dataset.image;$('img',d).alt=b.dataset.caption||'Evidencia de Vensim';$('p',d).textContent=b.dataset.caption||'';d.showModal()})}
+export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

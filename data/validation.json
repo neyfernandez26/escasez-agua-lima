@@ -1,0 +1,22 @@
+[
+  {
+    "indicator": "Brecha (m³/s)",
+    "original": 9.378651738722294,
+    "reduced": 9.379920511561643
+  },
+  {
+    "indicator": "Oferta efectiva (m³/s)",
+    "original": 23.066621898217146,
+    "reduced": 23.065463152129645
+  },
+  {
+    "indicator": "Demanda (m³/s)",
+    "original": 32.44527363693944,
+    "reduced": 32.44538366369129
+  },
+  {
+    "indicator": "Población sin acceso",
+    "original": 1712731.278537631,
+    "reduced": 1712879.6926441418
+  }
+]
