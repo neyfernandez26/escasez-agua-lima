@@ -71,18 +71,22 @@ Para reemplazar el informe, usar `documents/informe-final.docx` y su PDF corresp
 
 ## Publicar en GitHub Pages
 
-No hay un repositorio remoto configurado ni una URL publicada verificada. Crear en GitHub un repositorio público llamado `escasez-agua-lima` y usar su URL real:
+Repositorio público: https://github.com/neyfernandez26/escasez-agua-lima
+
+Dirección de GitHub Pages: https://neyfernandez26.github.io/escasez-agua-lima/
+
+El repositorio usa GitHub Actions para desplegar automáticamente cada cambio en `main`. Para configurar una copia nueva:
 
 ```powershell
 git init
 git add .
 git commit -m "Implementa plataforma Agua Lima con datos originales de Vensim"
 git branch -M main
-git remote add origin URL_REAL_DEL_REPOSITORIO
+git remote add origin https://github.com/neyfernandez26/escasez-agua-lima.git
 git push -u origin main
 ```
 
-En **Settings → Pages → Build and deployment → Source**, seleccionar **GitHub Actions**. El workflow publica únicamente `index.html`, `css`, `js`, `data`, `assets`, `documents`, `datasets` y `.nojekyll`. Las herramientas locales, dependencias de prueba y temporales no entran al artefacto. Tras el workflow, abrir la URL que GitHub proporcione y comprobar el sitio. El nombre de usuario, la URL remota y el éxito del despliegue deben verificarse; no están prefijados en el código.
+En **Settings → Pages → Build and deployment → Source**, seleccionar **GitHub Actions**. El workflow publica únicamente `index.html`, `css`, `js`, `data`, `assets`, `documents`, `datasets` y `.nojekyll`. Las herramientas locales, dependencias de prueba y temporales no entran al artefacto. Tras el workflow, abrir la URL que GitHub proporcione y comprobar el sitio. El estado de cada despliegue se puede comprobar en la pestaña Actions del repositorio.
 
 Todas las rutas de la aplicación son relativas. La navegación interna utiliza fragmentos (`#dashboard`, etc.), de modo que funciona bajo el subdirectorio de un repositorio.
 
